@@ -64,7 +64,7 @@ and the git history for implementation details and verification records.
 
 ## D-010 — M2 license layer: bundling and normalization
 
-- **Decision**: Vendor SPDX license-list-data v3.28.0 (727 licenses + 84 exceptions, full texts included) as a single file at `src/onot/license/data/licenses.json` (`scripts/update_license_data.py`). Adopt deprecated SPDX ids by normalizing them to canonical.
+- **Decision**: Vendor SPDX license-list-data v3.28.0 (727 licenses + 84 exceptions, full texts included) as a single file at `src/onot/license/data/licenses.json` (`scripts/update_license_data.py`; refreshed to v3.29.0 in December 2026, from the release archive rather than per-license requests to spdx.org). Adopt deprecated SPDX ids by normalizing them to canonical.
 - **Rationale**: To fill in full texts in an air-gapped setting without a network. Normalization benefits notice quality. Online fetch is restricted to an SPDX id allowlist to block URL injection.
 - **Impact**: Plan §3, M4 renderer.
 
