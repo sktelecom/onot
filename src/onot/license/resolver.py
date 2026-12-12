@@ -52,7 +52,9 @@ class LicenseResolver:
         ref_name = {r.identifier: (r.name or r.identifier) for r in doc.license_refs}
         warnings: list[str] = []
 
-        used: dict[str, list[PackageRef]] = {}
+        # A dict keeps first-seen order and makes the duplicate check constant time; a list
+        # made it linear, so an SBOM where most components share one license took quadratic time.
+        used: dict[str, dict[PackageRef, None]] = {}
         for pkg in doc.packages:
             expr = pkg.effective_expression
             if expr is None:
@@ -66,9 +68,7 @@ class LicenseResolver:
                 syms = (expr.raw,)
             ref = pkg.ref
             for symbol in syms:
-                holders = used.setdefault(symbol, [])
-                if ref not in holders:
-                    holders.append(ref)
+                used.setdefault(symbol, {})[ref] = None
 
         licenses = tuple(
             self._build_license(lid, tuple(used[lid]), ref_text, ref_name, warnings)
