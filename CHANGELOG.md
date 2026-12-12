@@ -14,6 +14,15 @@ All notable changes to this project are documented here. The format is based on
   There is still no Apple Developer ID, so the first launch needs **Open Anyway** in
   System Settings, which the README and user guide now describe.
 
+### Changed
+
+- The bundled SPDX license list moves from 3.28.0 to 3.29.0, adding 13 licenses and 2
+  exceptions. `scripts/update_license_data.py` now builds the bundle from one tagged
+  release archive, so a version always produces the same file, and a weekly workflow
+  reports when a newer list is out. Among the texts SPDX revised in this list, ISC now
+  reads `Copyright <year> <owner>` instead of naming Internet Systems Consortium, as
+  the other template licenses do.
+
 ### Security
 
 - Frontend, desktop and workflow dependencies are brought up to date, clearing every High

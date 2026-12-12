@@ -127,8 +127,9 @@ Upload → preview → download. All processing is local; the SBOM never leaves 
 bash scripts/gate.sh   # lint + pytest (cov ≥ 90) + frontend build/test + electron sidecar test
 ```
 
-Refresh license data with `python scripts/update_license_data.py` (bundles SPDX
-license-list-data). Design and decision records live in `docs/2.0/`
+Refresh license data with `python scripts/update_license_data.py` (bundles the latest
+SPDX license-list-data release, or the tag given as an argument). The weekly
+`license-data` workflow fails when a newer list is out. Design and decision records live in `docs/2.0/`
 (TRACEABILITY.md, DECISIONS.md).
 
 ## Contributing
