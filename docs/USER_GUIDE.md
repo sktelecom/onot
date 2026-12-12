@@ -40,8 +40,10 @@ an Apple Developer ID, so Gatekeeper stops the first launch:
 2. Open **System Settings > Privacy & Security** and scroll to the Security section,
    which now has a line about onot. Choose **Open Anyway** and confirm with your password.
 
-You only need to do this once. On macOS 14 and earlier, right-clicking (or
-Control-clicking) the app and choosing **Open** does the same.
+The **Open Anyway** button shows for about an hour after the blocked launch; if it is
+gone, open the app again and go back to System Settings. You only need to do this once.
+On macOS 14 and earlier, right-clicking (or Control-clicking) the app and choosing
+**Open** does the same.
 
 ## 3. Launch the app: first screen
 

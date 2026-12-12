@@ -31,6 +31,7 @@ mac:
   # Hardened runtime enforces library validation, which rejects an ad-hoc signed app loading
   # its own frameworks. It only matters for notarization, which needs a Developer ID anyway.
   hardenedRuntime: false
+# Windows and Linux builds sign nothing, so electron-builder logs that it skips this hook there.
 afterSign: scripts/verify-macos-signature.cjs
 win:
   target: nsis
