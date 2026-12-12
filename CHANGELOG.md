@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- Frontend, desktop and workflow dependencies are brought up to date, clearing every High
+  and Critical finding of the SCA gate. Electron moves to 43.9, which carries its own
+  security fixes. `tar`, which only the installer build pulls in, is pinned to 8.x
+  because 7.x has no fix for the advisories against it. None of the findings were in the
+  Python package published to PyPI.
+
 ## [1.2.0] - 2026-09-06
 
 ### Security

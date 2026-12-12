@@ -7,3 +7,8 @@ overrides:
   undici@6: ^6.27.0
   undici@7: ^7.28.0
   form-data@4: ^4.0.6
+  # tar 7.x has no fix for the PAX header and path-reservation advisories. app-builder-lib
+  # calls the file-based create/extract, which 8.x keeps. node-gyp's header download uses
+  # the stream form of extract, which 8.x removed; it only runs when a native module is
+  # rebuilt, and this app has no runtime dependencies. Revisit before adding one.
+  tar@7: ^8.0.2
