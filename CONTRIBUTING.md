@@ -109,9 +109,10 @@ From August to October 2026 Actions could not start on this repository, and rele
 were built on the `haksungjang/onot` fork instead. `release.yml` still accepts a
 `workflow_call` for that case: `owner`/`repo` retarget the GitHub Release, `version`
 names the tag, `publish` gates the upload, and `PUBLISH_TOKEN` carries write access to
-this repository. The build checks out this repository's `main` and refuses to run when
-the tag disagrees with the version in `pyproject.toml`. An upload that starts on a fork
-authenticates to PyPI with an API token and carries no PEP 740 provenance.
+this repository. The build checks out this repository's `main` by default and refuses
+to run when the tag disagrees with the version in `pyproject.toml`. An upload that
+starts on a fork authenticates to PyPI with an API token and carries no PEP 740
+provenance.
 
 ## License
 
