@@ -14,7 +14,9 @@ extraResources:
     to: frontend
   - from: ../dist/onot-sidecar
     to: sidecar/onot-sidecar
-# Initially unsigned (D: code-signing certificate subject undecided). Add mac.notarize / win.certificate for official releases.
+# No paid certificate (D-018). macOS builds are signed ad-hoc so the bundle's signature is
+# valid and sealed; Windows builds are unsigned. Add mac.notarize / win.certificate once a
+# certificate exists.
 # On a tag push, release.yml uploads the artifacts to GitHub Releases with --publish always.
 publish:
   provider: github
@@ -23,7 +25,13 @@ publish:
 mac:
   target: dmg
   category: public.app-category.developer-tools
-  identity: null
+  # Ad-hoc: a valid signature without a Developer ID. With identity null the bundle kept the
+  # signature Electron ships with, which no longer matched the modified bundle (#148).
+  identity: "-"
+  # Hardened runtime enforces library validation, which rejects an ad-hoc signed app loading
+  # its own frameworks. It only matters for notarization, which needs a Developer ID anyway.
+  hardenedRuntime: false
+afterSign: scripts/verify-macos-signature.cjs
 win:
   target: nsis
 linux:

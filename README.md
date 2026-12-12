@@ -36,9 +36,11 @@ SBOM file to preview and save a notice.
 Releases cover Windows and macOS. Linux is not published, but `pnpm -C electron run dist`
 on a Linux machine builds an AppImage from the same configuration.
 
-The installers are unsigned, so each system asks you to confirm the first launch. On
-Windows, SmartScreen may warn about an "unknown publisher": choose **More info** then
-**Run anyway**. On macOS, right-click the app and choose **Open** to pass Gatekeeper.
+The installers are not signed with a publisher certificate, so each system asks you to
+confirm the first launch. On Windows, SmartScreen may warn about an "unknown publisher":
+choose **More info** then **Run anyway**. On macOS, open the app once, close the warning,
+then go to **System Settings > Privacy & Security** and choose **Open Anyway** next to the
+message about onot. See the [user guide](docs/USER_GUIDE.md#macos) for details.
 
 The desktop app is self-contained: it bundles everything it needs, so you do **not**
 need Python or `pip`. The sections below (CLI, API, source build) are for developers

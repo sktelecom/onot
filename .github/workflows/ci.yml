@@ -102,7 +102,7 @@ jobs:
         shell: bash
         run: bash electron/build-sidecar.sh
       - run: pnpm -C electron install
-      # Initially unsigned (D-016). Add signing/notarization secrets for official releases.
+      # macOS is signed ad-hoc and Windows is unsigned (D-018).
       # cwd is electron/, so the config path is relative to that directory.
       # This job is for build verification only — pin it with --publish never so that
       # the publish setting in electron-builder.yml does not attempt to publish on CI
@@ -124,6 +124,15 @@ jobs:
             echo "macOS disk images:"; ls -1 *.dmg || true
             ls -1 *.dmg >/dev/null 2>&1 || { echo "expected a .dmg"; exit 1; }
           fi
+      - name: Verify the macOS app signature
+        # The afterSign hook already checks this; checking the bundle that went into the disk
+        # image as well keeps the guarantee if the hook is ever skipped or removed (#148).
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          app=$(ls -d electron/dist-electron/mac*/onot.app)
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep -E '^(Identifier|Signature|Sealed Resources)'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: onot-${{ matrix.os }}

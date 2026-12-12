@@ -33,10 +33,15 @@ to the Start menu and the desktop.
 
 ### macOS
 
-Open the `.dmg` and drag onot to Applications. On the first launch, right-click (or
-Control-click) the app and choose **Open**, then confirm in the dialog. Double-clicking
-instead of using **Open** gives a Gatekeeper warning with no way past it. You only need
-to do this once.
+Open the `.dmg` and drag onot to Applications. The app is signed ad-hoc rather than with
+an Apple Developer ID, so Gatekeeper stops the first launch:
+
+1. Open onot from Applications. macOS says it cannot verify the app. Choose **Done**.
+2. Open **System Settings > Privacy & Security** and scroll to the Security section,
+   which now has a line about onot. Choose **Open Anyway** and confirm with your password.
+
+You only need to do this once. On macOS 14 and earlier, right-clicking (or
+Control-clicking) the app and choosing **Open** does the same.
 
 ## 3. Launch the app: first screen
 
@@ -99,9 +104,10 @@ keyboard shortcut is Ctrl+S, or Cmd+S on macOS.
 ## Frequently asked questions
 
 The installer warns about an unknown publisher, or my antivirus flagged it.
-: The installers are not code-signed, and some antivirus tools flag a freshly built
+: The installers are not signed with a publisher certificate, and some antivirus tools flag a freshly built
   unsigned application by heuristic. On Windows choose **More info** then **Run anyway**;
-  on macOS right-click the app and choose **Open**. If the file was quarantined, restore
+  on macOS use **Open Anyway** in **System Settings > Privacy & Security** (see
+  [macOS](#macos)). If the file was quarantined, restore
   it from the quarantine (or add an exception) and run it again. The app runs entirely on
   your machine and makes no outbound network calls.
 

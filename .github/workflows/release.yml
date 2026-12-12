@@ -133,7 +133,7 @@ jobs:
         shell: bash
         run: bash electron/build-sidecar.sh
       - run: pnpm -C electron install
-      # Unsigned (D-016). By default electron-builder creates a release from the
+      # Not signed with a certificate (D-018). By default electron-builder creates a release from the
       # package.json version rather than the git tag, so the version is extracted from
       # the pushed tag and injected via extraMetadata.version to align the release tag
       # and filenames. If the tag contains '-' (rc/beta, etc.) it is published as a
