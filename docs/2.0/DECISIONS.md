@@ -36,6 +36,7 @@ and the git history for implementation details and verification records.
 - **Decision**: The primary inputs are SPDX 2.x (JSON/YAML/Tag-Value/RDF), CycloneDX, and Excel. SPDX 3.0 input is split off as a follow-up.
 - **Rationale**: spdx-tools 0.8.5 has no `spdx3.parser`, so 3.0 documents cannot be parsed. Resume when the library matures.
 - **Impact**: Plan §2, TRACEABILITY R-S2/R-ING-1.
+- **Re-evaluated (December 2026)**: Still deferred. spdx-tools has had no release since 0.8.5 (March 2026), and its `spdx3` package still has a writer but no parser. The SPDX project's generated bindings, `spdx-python-model`, read SPDX 3.0 JSON-LD but are at 0.0.6. The alternative is to read the subset of JSON-LD a notice needs (packages, versions, license expressions, custom license texts) directly, without a new dependency. Tracked in ROADMAP.md.
 
 ## D-006 — frozen resource access uses '/' chaining (no multi-argument joinpath)
 

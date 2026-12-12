@@ -85,6 +85,9 @@ review leans on right now.
 
 ## Reporting bugs and requesting features
 
+Planned work is listed in [ROADMAP.md](ROADMAP.md); check there before starting on a
+larger change.
+
 Use the [issue templates](https://github.com/sktelecom/onot/issues/new/choose). For
 security issues, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
