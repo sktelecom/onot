@@ -14,6 +14,13 @@ All notable changes to this project are documented here. The format is based on
   There is still no Apple Developer ID, so the first launch needs **Open Anyway** in
   System Settings, which the README and user guide now describe.
 
+- A license an SPDX document defines with `NOASSERTION` (or `NONE`) as its text no longer
+  prints that word in the notice as if it were the license text. syft writes exactly this
+  for a license it only knows by name. The license is now reported as missing its text.
+- A license given only by name, with no text, takes the standard SPDX text when the name
+  is exactly the official SPDX name ("MIT License" is MIT), and a warning says so. Loose
+  names such as "BSD" or "Apache 2.0" are not guessed and still report a missing text.
+
 ### Security
 
 - Frontend, desktop and workflow dependencies are brought up to date, clearing every High

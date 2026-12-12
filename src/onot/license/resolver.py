@@ -19,6 +19,9 @@ from onot.license.catalog import SpdxLicenseCatalog
 from onot.license.expression_parser import symbols
 from onot.license.fetcher import RemoteLicenseFetcher
 
+# Values that stand in for a license text without being one.
+_NO_TEXT = frozenset({"", "NOASSERTION", "NONE"})
+
 
 @dataclass(frozen=True)
 class ResolveResult:
@@ -96,15 +99,22 @@ class LicenseResolver:
             )
         if license_id in ref_text:
             text = ref_text[license_id]
-            if not text.strip():
-                # Defined but empty extracted text leaves a blank license section — flag it.
-                warnings.append(f"missing license text for {license_id}")
-            return License(
-                license_id=license_id,
-                name=ref_name.get(license_id, license_id),
-                text=text,
-                used_by=used_by,
-            )
+            name = ref_name.get(license_id, license_id)
+            if text.strip().upper() in _NO_TEXT:
+                # SPDX writes NOASSERTION or NONE where it has no text; neither is a license
+                # text, and printing it would put the word itself in the notice.
+                text = ""
+                standard = self.catalog.find_by_name(name)
+                if standard is not None and standard.text:
+                    warnings.append(
+                        f"license text for {license_id} taken from SPDX {standard.license_id}, "
+                        f"matched by its name {name!r}"
+                    )
+                    text = standard.text
+                else:
+                    # A blank license section must not pass silently.
+                    warnings.append(f"missing license text for {license_id}")
+            return License(license_id=license_id, name=name, text=text, used_by=used_by)
         # Found neither in the catalog nor embedded: supplement remotely if online, otherwise unknown
         text = self._lookup_remote(license_id, is_exception=False)
         if text:

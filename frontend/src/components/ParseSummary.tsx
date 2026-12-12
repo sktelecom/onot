@@ -13,6 +13,7 @@ function explain(warning: string): MessageKey | null {
   if (/^no license information for /i.test(warning)) return "warnNoLicense";
   if (/^missing license text for /i.test(warning)) return "warnNoText";
   if (/^unparseable expression for /i.test(warning)) return "warnUnknown";
+  if (/^license text for .+ taken from SPDX /i.test(warning)) return "warnTextByName";
   return null;
 }
 
