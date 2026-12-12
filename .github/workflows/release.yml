@@ -242,7 +242,7 @@ jobs:
         # A dry run stops here: the sdist and wheel are built and kept as proof the
         # packaging still works, and nothing is uploaded.
         if: ${{ env.PUBLISH_ENABLED == 'true' }}
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           # An empty password makes the action fall back to Trusted Publishing, which
           # is how a tag pushed to this repository authenticates. A caller running
