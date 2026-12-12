@@ -6,8 +6,21 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Fixed
 
+- A license an SPDX document defines with `NOASSERTION` (or `NONE`) as its text no longer
+  prints that word in the notice as if it were the license text. syft writes exactly this
+  for a license it only knows by name. The license is now reported as missing its text.
+- A license given only by name, with no text, takes the standard SPDX text when the name
+  is exactly the official SPDX name ("MIT License" is MIT), and a warning says so and asks
+  for a check against the component's own text. Loose names such as "BSD" or "Apache 2.0"
+  are not guessed and still report a missing text.
+- Large SBOMs where many components share a license are resolved in linear time. Each
+  component was checked against every earlier holder of its license, so 10,000 components
+  under MIT took about 17 seconds to resolve and 20,000 over a minute; both now take well
+  under a second.
 - The macOS app passes `codesign --verify`. It used to ship with the signature Electron
   comes with, which no longer matched the bundle, so macOS could call the app damaged
   (#148). It is now signed ad-hoc, and the build fails if the signature does not verify.
@@ -22,6 +35,9 @@ All notable changes to this project are documented here. The format is based on
   reports when a newer list is out. Among the texts SPDX revised in this list, ISC now
   reads `Copyright <year> <owner>` instead of naming Internet Systems Consortium, as
   the other template licenses do.
+- Scorecard results are published only from this repository, and the `ci` and `security`
+  workflows can be run by hand on a fork branch (#152). ROADMAP.md lists what is planned
+  next.
 
 ### Security
 
@@ -209,7 +225,8 @@ generator.
 - Initial public release: PyQt-based desktop generator that produced OSS notices
   from SPDX documents.
 
-[Unreleased]: https://github.com/sktelecom/onot/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/sktelecom/onot/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/sktelecom/onot/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/sktelecom/onot/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/sktelecom/onot/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/sktelecom/onot/compare/v1.1.1...v1.1.2
