@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/sktelecom/onot/security/advisories/new
     about: Please report security issues privately, not as public issues. See SECURITY.md.
   - name: Question or usage help
-    url: https://github.com/sktelecom/onot/issues
-    about: Search existing issues first; open a new one with the bug or feature template if needed.
+    url: https://github.com/sktelecom/onot/discussions
+    about: Ask in Discussions. Open an issue with the bug or feature template for a defect or a request.

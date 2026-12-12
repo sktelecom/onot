@@ -130,7 +130,7 @@ All notable changes to this project are documented here. The format is based on
   honoured.
 - Quitting while the engine is still starting no longer hangs the app on a retry dialog.
 
-## [1.1.3]
+## [1.1.3] - 2026-09-06
 
 ### Security
 

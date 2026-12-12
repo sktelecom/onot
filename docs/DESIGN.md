@@ -88,7 +88,7 @@ PDF read it: WeasyPrint on the CLI, and Chromium's `printToPDF` in the desktop a
 numbered footer, and the desktop side passes matching margins and a footer template to
 `printToPDF`. When you change page geometry, change both or they drift.
 
-Two traps in this file have already been paid for:
+Three traps in this file have already been paid for:
 
 - Do not apply `page-break-inside: avoid` to a licence block. A full licence text runs past
   a page, so the rule pushes each one to a fresh page and leaves the previous one half

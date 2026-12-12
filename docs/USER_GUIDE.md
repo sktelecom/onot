@@ -14,15 +14,15 @@ file for your system from the latest version at the top.
 | System | File |
 |--|--|
 | Windows 10 or 11, 64-bit | `onot-Setup-x.y.z.exe` |
-| macOS 12 or later | `onot-x.y.z.dmg` |
+| macOS 12 or later, Apple silicon | `onot-x.y.z-arm64.dmg` |
 
-Linux is not published as a download. See the README if you want to build an AppImage
-from source.
+There is no download for Intel Macs or Linux. On those, use the command-line version
+described in the README, or build an AppImage from source on Linux.
 
 ## 2. Install
 
-The installers are not code-signed, so each system asks you to confirm the first
-launch. This is the only extra step; there is nothing else to set up.
+The installers are not signed with a publisher certificate, so each system asks you to
+confirm the first launch. This is the only extra step; there is nothing else to set up.
 
 ### Windows
 
@@ -53,8 +53,8 @@ settings on the right. The app is in English.
 
 ![onot first screen](images/01-home.png)
 
-On the first launch the app may spend up to a minute showing "Starting the local
-engine". That is your antivirus scanning a freshly downloaded application. Later
+On the first launch the app may spend up to a minute on macOS, and up to two minutes on
+Windows, showing "Starting the local engine". That is your antivirus scanning a freshly downloaded application. Later
 launches are immediate.
 
 The control in the top right switches between the light and dark themes. It follows
@@ -64,8 +64,10 @@ your system setting until you choose otherwise.
 
 Drag an SBOM file onto the dashed area, or click the area to pick a file from the
 chooser. You can also use **File > Open SBOM** in the menu. SPDX
-(JSON/YAML/Tag-Value/RDF), CycloneDX (JSON/XML), and Excel formats are accepted. The
-format is detected automatically, so you don't need to select it.
+(JSON/YAML/Tag-Value/RDF), CycloneDX (JSON/XML), and Excel formats are accepted, up to
+25 MB. Excel means an `.xlsx` in the SPDX spreadsheet layout, with the sheets
+`Document Info` and `Package Info`. The format is detected automatically, so you don't
+need to select it.
 
 Don't have an SBOM file yet? Click **Try a sample** below the drop area to load a small
 example that ships with the app, so you can see the whole flow right away.
@@ -115,11 +117,11 @@ The installer warns about an unknown publisher, or my antivirus flagged it.
 
 The app takes a while to start.
 : The first launch waits for your antivirus to finish scanning the application, which can
-  take up to a minute on Windows. The window shows "Starting the local engine" while it
+  take up to two minutes on Windows. The window shows "Starting the local engine" while it
   waits. Later launches are immediate.
 
 What do I need to run it?
-: A 64-bit Windows 10 or 11 PC, or a Mac on macOS 12 or later. Nothing else, no Python and
+: A 64-bit Windows 10 or 11 PC, or a Mac with Apple silicon on macOS 12 or later. Nothing else, no Python and
   no separate runtime. Everything the app needs is inside the one download.
 
 How do I uninstall it?

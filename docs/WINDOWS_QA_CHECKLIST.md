@@ -35,12 +35,19 @@ Defender real-time protection on. Record the app version tested.
       `example-product` with its component count.
 - [ ] Clicking the drop area opens a chooser filtered toward SBOM types; dragging a file
       onto the area also works.
-- [ ] Unchecking every output format shows the "select at least one output format" hint
-      instead of an empty area; re-checking restores the download buttons.
-- [ ] **Generate preview** shows the notice; downloading works **without** previewing first.
-- [ ] Downloading html, text, and markdown saves files with sensible names.
-- [ ] **Download pdf** opens a Save dialog; cancelling it shows a "PDF save cancelled" note;
-      saving produces a valid PDF.
+- [ ] Unchecking every output format shows "Select at least one output format to enable
+      saving." instead of the save button; re-checking restores **Save notice**.
+- [ ] **Preview** shows the notice, and **Expand** grows it to the window; saving works
+      **without** previewing first.
+- [ ] With one format checked, **Save notice (HTML)** (or Text, Markdown) saves a file with a
+      sensible name and reports "Saved to ..." with **Show in folder**.
+- [ ] With several formats checked, **Save N notices** asks for a folder and saves one file
+      per format.
+- [ ] Saving PDF opens a Save dialog; cancelling it shows "PDF save cancelled."; saving
+      produces a valid PDF.
+- [ ] **Remember these details** keeps the notice details after a restart.
+- [ ] The theme control switches between light and dark, and **Help > Check for Updates...**
+      opens the releases page in the browser.
 
 ## Error handling
 

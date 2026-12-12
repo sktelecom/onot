@@ -18,6 +18,9 @@ onot is a Python core with a React UI packaged as an installable desktop app.
 
 ## Development setup
 
+You need Python 3.11 or later, Node.js 24 and pnpm 10, which is what CI uses. Packaging
+the desktop app also needs PyInstaller (CI pins `pyinstaller==6.20.0`).
+
 ### Python core
 
 ```bash
@@ -37,21 +40,26 @@ pnpm -C electron install
 Before opening a pull request, run the full quality gate:
 
 ```bash
-bash scripts/gate.sh   # ruff + pytest (coverage ≥ 90) + frontend build/test + electron tests
+bash scripts/gate.sh   # English-only check, ruff, mypy, pytest (coverage ≥ 90), frontend, electron
 ```
 
 Or run pieces individually:
 
 ```bash
+python scripts/check_no_hangul.py                       # English-only guard
+python scripts/check_changelog.py                       # CHANGELOG has the current version
 ruff check src tests && ruff format --check src tests   # lint/format
+mypy                                                    # types
 pytest --cov=onot --cov-fail-under=90                   # Python tests
 pnpm -C frontend test                                   # UI unit tests
 pnpm -C electron test                                   # sidecar lifecycle tests
+pnpm -C electron e2e                                    # Playwright against the app
 ```
 
 CI runs the same checks on Linux, macOS, and Windows across Python 3.11–3.13, plus
-SAST (CodeQL, Semgrep), SCA (SBOM + grype), and secret scanning. All checks must
-pass before a PR can be merged.
+SAST (CodeQL, Semgrep), SCA (SBOM + grype), and secret scanning. Lint, type checks,
+the frontend, the PDF tests, the Linux core tests on Python 3.12, SCA, Semgrep and secret
+scanning are required for a merge; the rest should pass too.
 
 ## Pull request guidelines
 
@@ -65,8 +73,8 @@ pass before a PR can be merged.
 - **Update docs** (`README.md`, `docs/USER_GUIDE.md`) when behavior changes, and add a
   `CHANGELOG.md` entry under `[Unreleased]`.
 - **Touching the UI or the notice theme?** Read [`docs/DESIGN.md`](docs/DESIGN.md) first. It
-  covers the design tokens, the contrast bar the CI enforces, and two traps in the notice
-  stylesheet that have already cost a release each.
+  covers the design tokens, the contrast bar the CI enforces, and three traps in the notice
+  stylesheet that have already cost a fix each.
 
 ## Reporting bugs and requesting features
 
@@ -81,12 +89,16 @@ security issues, follow [SECURITY.md](SECURITY.md) instead of opening a public i
 Releases are tag-driven. Pushing a `v*` tag triggers `.github/workflows/release.yml`:
 
 1. Bump `version` in `pyproject.toml`, `src/onot/__init__.py`,
-   `frontend/package.json`, and `electron/package.json`, and add a `CHANGELOG.md`
-   entry. Merge to `main`.
-2. Tag and push, e.g. `git tag v1.1.0 && git push origin v1.1.0`.
-3. The workflow builds the Windows/macOS installers and publishes a GitHub Release.
-   Final tags (no hyphen) are also published to PyPI; pre-release tags
-   (e.g. `v1.1.0-rc1`) build installers only.
+   `frontend/package.json`, and `electron/package.json`. In `CHANGELOG.md`, move the
+   `[Unreleased]` notes under `## [x.y.z] - YYYY-MM-DD` and update the compare links at
+   the bottom; CI fails if no section names the new version. Merge to `main`.
+2. Tag and push, e.g. `git tag -a vX.Y.Z -m "onot X.Y.Z" && git push origin vX.Y.Z`.
+3. The workflow builds the Windows and Apple silicon macOS installers, publishes a GitHub
+   Release with generated notes, and attaches a CycloneDX SBOM
+   (`onot-vX.Y.Z-sbom.cdx.json`). Final tags (no hyphen) are also published to PyPI;
+   pre-release tags (e.g. `vX.Y.Z-rc1`) build installers only.
+4. Before announcing, install from the release on a Windows PC and a Mac, following
+   [docs/WINDOWS_QA_CHECKLIST.md](docs/WINDOWS_QA_CHECKLIST.md) on Windows.
 
 PyPI publishing uses **token-less Trusted Publishing (OIDC)**. One-time setup on
 PyPI: add a trusted publisher for this project with owner `sktelecom`, repository
@@ -106,10 +118,11 @@ the publication, and GitHub's flow offers no way around it. Publish as soon as t
 merge lands and keep that window short. The full procedure, with the commands, is in
 [docs/SECURITY_ADVISORY_PROCESS.md](docs/SECURITY_ADVISORY_PROCESS.md).
 
-### If Actions is unavailable here
+### Building a release from a fork (fallback)
 
 From August to October 2026 Actions could not start on this repository, and releases
-were built on the `haksungjang/onot` fork instead. `release.yml` still accepts a
+were built on the `haksungjang/onot` fork instead (D-021). Actions works here again, so
+this path is only a fallback. `release.yml` still accepts a
 `workflow_call` for that case: `owner`/`repo` retarget the GitHub Release, `version`
 names the tag, `publish` gates the upload, and `PUBLISH_TOKEN` carries write access to
 this repository. The build checks out this repository's `main` by default and refuses

@@ -31,10 +31,12 @@ SBOM file to preview and save a notice.
 | System | File |
 |--|--|
 | Windows 10 or 11, 64-bit | `onot-Setup-x.y.z.exe` |
-| macOS 12 or later | `onot-x.y.z.dmg` |
+| macOS 12 or later, Apple silicon | `onot-x.y.z-arm64.dmg` |
 
-Releases cover Windows and macOS. Linux is not published, but `pnpm -C electron run dist`
-on a Linux machine builds an AppImage from the same configuration.
+Releases cover Windows and Apple silicon Macs. There is no build for Intel Macs; the
+[CLI](#cli) runs there, and anywhere else Python 3.11 or later does. Linux is not
+published either, but `pnpm -C electron run dist` on a Linux machine builds an AppImage
+from the same configuration.
 
 The installers are not signed with a publisher certificate, so each system asks you to
 confirm the first launch. On Windows, SmartScreen may warn about an "unknown publisher":
@@ -63,15 +65,17 @@ pip install "onot[spdx,cyclonedx,excel,api]"   # from PyPI; add ,pdf for PDF out
 # SBOM (format auto-detected) → notices in multiple formats
 onot generate -i sbom.spdx.json -f html -f markdown --output-dir ./output
 
-#   -f/--format   html | text | markdown | pdf (repeatable)
-#   --lang        en (the only language at present)
-#   --config      onot.yaml (company info, etc.)
-#   --online      fetch missing license texts remotely (offline by default)
-#   --stdout      write a single text format to stdout
-#   -q/--quiet    suppress warnings
-#   --json        report the written files and warnings as JSON
+#   -f/--format      html | text | markdown | pdf (repeatable)
+#   -o/--output-dir  directory to write into (default: output)
+#   --lang           en (the only language at present)
+#   --config         onot.yaml (company info, etc.)
+#   --online         fetch missing license texts remotely (offline by default)
+#   --strict         treat unknown licenses as errors (exit code 3)
+#   --stdout         write a single text format to stdout
+#   -q/--quiet       suppress warnings
+#   --json           report the written files and warnings as JSON
 
-onot init        # a commented onot.yaml to start from
+onot init        # a commented onot.yaml to start from (-o PATH, --force to overwrite)
 onot formats     # supported output formats
 onot --version   # or: onot version
 ```
@@ -88,9 +92,27 @@ stdout for a caller that has to act on it:
 }
 ```
 
+Each warning points at something the notice cannot get right on its own:
+
+| Warning starts with | What it means for the notice |
+|--|--|
+| `no license information for` | The component is listed without a license. Check the SBOM. |
+| `missing license text for` | The license is named but its text is not available offline. Use `--online`, or add the text to the SBOM. |
+| `license text for ... taken from SPDX` | The SBOM gave only the license's name, which is exactly an SPDX name, so the standard SPDX text is used. Check it against the text the component ships. |
+| `unparseable expression for` | The license expression could not be parsed and is kept as written. |
+| `unknown license` | Neither SPDX nor the SBOM defines the identifier. With `--strict` this stops the run. |
+
 Input format is auto-detected by extension and content (including SPDX JSON vs.
-CycloneDX JSON). PDF output needs `pip install ".[pdf]"` (WeasyPrint); the desktop app
-uses a built-in converter.
+CycloneDX JSON). Excel input is an `.xlsx` in the SPDX spreadsheet layout, with the sheets
+`Document Info` and `Package Info` and optionally `Extracted License Info`;
+[tests/fixtures/sbom/example.spdx.xlsx](tests/fixtures/sbom/example.spdx.xlsx) is an
+example. PDF output needs the `pdf` extra (`onot[pdf]`), which brings WeasyPrint;
+WeasyPrint in turn needs the Pango libraries from the system (see its installation
+guide). The desktop app uses a built-in converter instead.
+
+Settings can also come from the environment, such as `ONOT_DEFAULT_LANG` or
+`ONOT_COMPANY__ORGANIZATION`. A command-line option wins over `onot.yaml`, which wins
+over the environment.
 
 `onot generate --help` lists every option with examples. Exit codes, for scripting:
 
@@ -98,25 +120,36 @@ uses a built-in converter.
 |--|--|
 | 0 | Success |
 | 1 | Other failure |
-| 2 | Input could not be read or parsed |
+| 2 | Input could not be read or parsed, or an argument is invalid |
 | 3 | License resolution failed |
 | 4 | Invalid configuration |
 
 ## Local API (sidecar)
 
 ```bash
-onot-sidecar --port 8765
-# POST /api/parse    upload → parse result
+onot-sidecar --port 8765    # --host defaults to 127.0.0.1
+# POST /api/parse    upload → parse result (uploads up to 25 MB)
 # POST /api/render   upload + format/lang/company → notice
 # GET  /api/formats, GET /healthz
 ```
 
 ## Desktop app (Electron)
 
+In development the app loads the Vite dev server and starts the sidecar from the
+repository's `.venv`, so set up the Python environment first (see
+[CONTRIBUTING.md](CONTRIBUTING.md#development-setup)), then:
+
 ```bash
-pnpm -C frontend install && pnpm -C frontend build
-pnpm -C electron install && pnpm -C electron start   # dev
-pnpm -C electron run dist                            # package (.dmg/.exe/.AppImage)
+pnpm -C frontend install && pnpm -C frontend dev     # shell 1: http://localhost:5173
+pnpm -C electron install && pnpm -C electron start   # shell 2: the app
+```
+
+To run the built frontend instead, build it and start the app with
+`ONOT_FRONTEND_DIR=../frontend/dist`. To package:
+
+```bash
+pnpm -C electron run dist   # builds the frontend and the frozen sidecar (needs pyinstaller
+                            # in .venv), then a .dmg / .exe / .AppImage for this machine
 ```
 
 Upload → preview → download. All processing is local; the SBOM never leaves the machine.
@@ -124,13 +157,13 @@ Upload → preview → download. All processing is local; the SBOM never leaves 
 ## Development
 
 ```bash
-bash scripts/gate.sh   # lint + pytest (cov ≥ 90) + frontend build/test + electron sidecar test
+bash scripts/gate.sh   # English-only check, ruff, mypy, pytest (cov ≥ 90), frontend, sidecar
 ```
 
 Refresh license data with `python scripts/update_license_data.py` (bundles the latest
 SPDX license-list-data release, or the tag given as an argument). The weekly
-`license-data` workflow fails when a newer list is out. Design and decision records live in `docs/2.0/`
-(TRACEABILITY.md, DECISIONS.md).
+`license-data` workflow fails when a newer list is out. Design and decision records live
+in `docs/2.0/` (TRACEABILITY.md, DECISIONS.md).
 
 ## Contributing
 

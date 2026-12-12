@@ -31,7 +31,7 @@ body:
     attributes:
       label: onot version
       description: Output of `onot version`, or the desktop app version.
-      placeholder: "1.1.0"
+      placeholder: "1.3.0"
     validations:
       required: true
   - type: dropdown

@@ -68,7 +68,7 @@ and the git history for implementation details and verification records.
 - **Rationale**: To fill in full texts in an air-gapped setting without a network. Normalization benefits notice quality. Online fetch is restricted to an SPDX id allowlist to block URL injection.
 - **Impact**: Plan §3, M4 renderer.
 
-## D-011 — M3 ingest: 4 adapters with auto-detection, XML security
+## D-011 — M3 ingest: 3 adapters with auto-detection, XML security
 
 - **Decision**: Provide SpdxAdapter (2.x), CycloneDxAdapter (JSON/XML), and ExcelAdapter, with detect/registry routing by extension and content sniffing (.json ambiguity resolved by content).
 - **Rationale**: A regex guard was bypassed via UTF-16/32 encodings, so `_xml_guard` was hardened to inspect both the original and multiple encoding-decoded variants together (CDX uses defusedxml as a second defense). CDX named license slug collisions were resolved by suffix separation.
@@ -76,7 +76,7 @@ and the git history for implementation details and verification records.
 
 ## D-012 — M4 rendering: 4 renderers, i18n, themes
 
-- **Decision**: Html/Text/Markdown/Pdf under the Renderer ABC. Jinja2 autoescape (HTML), separated theme CSS, and i18n via en/ko YAML catalogs. PDF uses WeasyPrint on web/CLI and Electron printToPDF on the installed app (M8).
+- **Decision**: Html/Text/Markdown/Pdf under the Renderer ABC. Jinja2 autoescape (HTML), separated theme CSS, and i18n via en/ko YAML catalogs (ko removed later, see D-020). PDF uses WeasyPrint on web/CLI and Electron printToPDF on the installed app (M8).
 - **Rationale**: A license_links substring substitution had a clobber where "MIT" was re-substituted inside "MITNFA", so it was replaced with regex tokenization. The i18n catalog is protected as immutable (MappingProxyType).
 - **Impact**: Plan §4, §5, M5 CLI.
 
@@ -94,14 +94,14 @@ and the git history for implementation details and verification records.
 
 ## D-015 — M7 React frontend
 
-- **Decision**: Vite + React 18 + TypeScript (strict) + Tailwind. shadcn-style components are written directly and Radix is not adopted (to stay lightweight). The preview iframe uses `sandbox=""`.
+- **Decision**: Vite + React 18 (now React 19, Vite 8 and Tailwind 4 through routine upgrades) + TypeScript (strict) + Tailwind. shadcn-style components are written directly and Radix is not adopted (to stay lightweight). The preview iframe uses `sandbox=""`.
 - **Rationale**: Reduces dependencies, and the iframe sandbox blocks preview scripts, providing double defense alongside backend autoescape. The download filename is taken from the backend value by parsing Content-Disposition.
 - **Impact**: Plan §6.1. M8 Electron loads the static build.
 
 ## D-016 — M8 Electron shell + S4/S5 results
 
 - **Decision**: Desktop PDF uses Electron `printToPDF` (an isolated offscreen window, `javascript:false`), and WeasyPrint is not bundled into the sidecar. The sidecar lifecycle is managed by a pure Node manager (findFreePort → spawn → /healthz polling → SIGTERM→SIGKILL).
-- **Rationale**: In S4, an `onot-sidecar` built with PyInstaller `--collect-all` demonstrated parsing, air-gapped HTML rendering, and clean shutdown. WeasyPrint (GTK) is heavy and excluded. First startup is slow due to the macOS Gatekeeper scan, so the start timeout is 40s. External links are delegated to the system browser.
+- **Rationale**: In S4, an `onot-sidecar` built with PyInstaller `--collect-all` demonstrated parsing, air-gapped HTML rendering, and clean shutdown. WeasyPrint (GTK) is heavy and excluded. First startup is slow due to the macOS Gatekeeper scan, so the start timeout is 40s (later raised to 120s on Windows, where antivirus scanning of a fresh install is slower). External links are delegated to the system browser.
 - **Impact**: Plan §6.3, §9.5. M9 CI packaging/E2E.
 
 ## D-017 — M9 CI + removal of 1.x legacy
@@ -112,8 +112,26 @@ and the git history for implementation details and verification records.
 - **Rationale**: History is traceable via git history, and removing the shadowing risk with src-layout and the repo confusion outweighs the benefit of preservation.
 - **Impact**: Plan §8.4, final acceptance criteria.
 
-## D-018 — Desktop signing without a paid certificate
+## D-018 — Desktop signing without a paid certificate (2026-12)
 
 - **Decision**: macOS builds are signed ad-hoc (`mac.identity: "-"`, `hardenedRuntime: false`) and verified with `codesign --verify --deep --strict` in an electron-builder `afterSign` hook and again in CI. Windows builds stay unsigned. No Apple Developer ID, notarization or Windows certificate is used.
 - **Rationale**: A Developer ID costs an annual fee the project does not have. With `identity: null` the bundle kept the signature Electron ships with, which no longer matched the modified bundle and failed verification (#148). An ad-hoc signature is valid and sealed, so the app passes `codesign --verify` and Gatekeeper offers **Open Anyway** instead of reporting a damaged app. It does not pass `spctl --assess`, which needs a Developer ID.
 - **Impact**: README and the user guide describe the **Open Anyway** step. If a certificate becomes available, set `mac.identity`, re-enable the hardened runtime with entitlements, and add `mac.notarize`. For Windows, a free code-signing service for open source projects (such as SignPath Foundation) is the candidate.
+
+## D-019 — macOS builds for Apple silicon only (2026-12)
+
+- **Decision**: Releases ship one macOS build, `onot-x.y.z-arm64.dmg`, made on the Apple silicon runner. There is no Intel (x64) or universal build. Intel Mac users are pointed to the CLI from PyPI.
+- **Rationale**: The app bundles a PyInstaller sidecar, and PyInstaller cannot build for another architecture. A universal build would need universal2 builds of Python and every native dependency; an x64 build needs a second macOS runner and doubles the release checks. Apple stopped selling Intel Macs in 2023, and no user has asked for an Intel build.
+- **Impact**: README and the user guide name the arm64 file and the Apple silicon requirement. ROADMAP lists an Intel build as work to take up if users ask for it.
+
+## D-020 — English only (2026-06)
+
+- **Decision**: The project, its UI and its notices are English only. The Korean (ko) catalog and UI strings were removed, and `scripts/check_no_hangul.py` fails CI when tracked files contain Hangul.
+- **Rationale**: The project is opened to a global audience, and keeping two languages in step had already produced drift between catalogs. Notices that need another language can be added as a new catalog later.
+- **Impact**: `--lang` accepts `en` only. D-012's ko catalog and R-REN-3's ko/en parity no longer apply.
+
+## D-021 — Releasing from a fork while Actions is unavailable (2026-09)
+
+- **Decision**: `release.yml` accepts a `workflow_call`, so a fork can build a release on its own runners and publish it here: `owner`/`repo` retarget the GitHub Release, `version` names the tag, `publish` gates the upload, and `PUBLISH_TOKEN` and `PYPI_TOKEN` carry the write access. The build always checks out this repository (by default `main`) and refuses to run when the tag and `pyproject.toml` disagree.
+- **Rationale**: From August to October 2026 Actions could not start on this repository because of an organization billing lock. v1.1.3 shipped from a caller branch that predated its own security fix, which is why the checkout and the version check were added. Trusted Publishing identifies the entry workflow, so an upload starting on a fork uses an API token and carries no PEP 740 provenance.
+- **Impact**: Actions works here again, so tags pushed to this repository are the normal path. CONTRIBUTING keeps the fork path as a fallback.
