@@ -109,6 +109,10 @@ jobs:
       # (push) and require GH_TOKEN. Actual publishing is handled only by release.yml
       # (--publish always), which has GH_TOKEN.
       - run: pnpm -C electron exec electron-builder --config electron-builder.yml --publish never
+        env:
+          # electron-builder skips signing on pull requests to keep secrets away from forks.
+          # The ad-hoc signature uses no secret, and the build must sign to be verified.
+          CSC_FOR_PULL_REQUEST: "true"
       - name: Verify exactly one installer was produced
         # electron-builder writes the local file with spaces ("onot Setup x.y.z.exe") and only
         # sanitizes to the documented "onot-Setup-x.y.z.exe" when publishing to GitHub Releases,
