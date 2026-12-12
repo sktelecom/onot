@@ -1,5 +1,11 @@
 # Windows Test Handoff (for an automated agent session on a Windows PC)
 
+**Historical.** This runbook was written for the 1.1.2 verification (PR #77) and was
+carried out then. Its download commands point at CI artifacts that have since expired,
+and its UI steps predate the 1.2.0 redesign. For a release check today, install from the
+GitHub Release and follow [WINDOWS_QA_CHECKLIST.md](WINDOWS_QA_CHECKLIST.md). The page is
+kept for the reasoning behind each check.
+
 This is a self-contained runbook. Run it on a clean Windows 10/11 x64 machine (a fresh
 VM is ideal) with Microsoft Defender real-time protection ON. An automated agent session on
 that machine can drive most of it; a human must do the parts marked "HUMAN ONLY"

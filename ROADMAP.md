@@ -10,16 +10,13 @@ onot aims to release about once a quarter, with a patch release sooner when a se
 fix or a wrong notice calls for one. Every change lands in `CHANGELOG.md` under
 `[Unreleased]` first, so the next release notes are always visible there.
 
-## Next release
+## Recently released
 
-- Ad-hoc signed macOS app that passes `codesign --verify` (#148).
-- SBOM gate clean again, and Scorecard results published from this repository (#152).
-- SPDX license list 3.29.0, with a weekly check for newer lists.
-- No `NOASSERTION` printed as a license text; licenses given only by their exact SPDX
-  name take the standard text.
-- Linear-time license resolution for large SBOMs.
+1.3.0 (December 2026) carried the ad-hoc signed macOS app, the cleared SBOM gate, SPDX
+license list 3.29.0, the `NOASSERTION` fix and linear-time license resolution. See
+`CHANGELOG.md` for the details.
 
-## Later
+## Next
 
 - **SPDX 3.0 input.** Deferred in D-005 because spdx-tools has no SPDX 3 parser, which is
   still true of 0.8.5. The options are the generated `spdx-python-model` bindings, which
@@ -34,6 +31,9 @@ fix or a wrong notice calls for one. Every change lands in `CHANGELOG.md` under
 - **Windows code signing.** Installers are unsigned because a certificate costs money the
   project does not have. A free code-signing service for open source projects, such as
   SignPath Foundation, is the candidate.
+- **Intel Mac build.** Releases are built for Apple silicon only (D-019). An x64 build
+  would need a second macOS runner, because PyInstaller cannot build for the other
+  architecture. It will be added if Intel Mac users ask for it.
 - **Screen reader testing.** The app relies on the semantics of standard controls but has
   not been tried with VoiceOver or NVDA.
 
