@@ -78,7 +78,7 @@ def test_summarize_groups_by_kind():
 
 
 def test_summarize_counts_name_matched_texts_as_their_own_kind():
-    warning = "license text for LicenseRef-MIT-License taken from SPDX MIT, matched by its name 'MIT License'"
+    warning = "license text for LicenseRef-MIT-License taken from SPDX MIT, matched by its name 'MIT License'; check it against the text the component ships"
     assert summarize([warning]) == "1 warning (1 license texts matched by name)"
 
 

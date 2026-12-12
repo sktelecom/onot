@@ -157,7 +157,7 @@ def test_ref_without_text_takes_standard_text_by_exact_spdx_name():
     assert "Permission is hereby granted" in lic.text
     assert res.warnings == (
         "license text for LicenseRef-MIT-License taken from SPDX MIT, "
-        "matched by its name 'MIT License'",
+        "matched by its name 'MIT License'; check it against the text the component ships",
     )
 
 

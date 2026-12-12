@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Kakao Corp. and SK telecom Co., Ltd.
 // SPDX-License-Identifier: Apache-2.0
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { ParseResult } from "../lib/api";
 import { licenseCounts, ParseSummary } from "./ParseSummary";
@@ -85,5 +85,15 @@ describe("ParseSummary", () => {
     const parsed = result([pkg("a", "MIT")], ["MIT"], ["something new from the backend"]);
     render(<ParseSummary lang="en" parsed={parsed} />);
     expect(screen.getByTestId("toggle-warnings")).toHaveTextContent("1 warning");
+  });
+
+  it("explains a license text the backend took from SPDX by its name", () => {
+    const warning =
+      "license text for LicenseRef-MIT-License taken from SPDX MIT, matched by its name " +
+      "'MIT License'; check it against the text the component ships";
+    render(<ParseSummary lang="en" parsed={result([pkg("a", "MIT")], ["MIT"], [warning])} />);
+    fireEvent.click(screen.getByTestId("toggle-warnings"));
+    expect(screen.getByText(warning)).toBeInTheDocument();
+    expect(screen.getByText(/uses the standard SPDX text for that exact name/)).toBeInTheDocument();
   });
 });

@@ -4,8 +4,8 @@
 """SBOMs written by a real generator, not by hand.
 
 The fixtures are syft 1.55.0 scans of onot's own installed Python dependencies, once as
-CycloneDX 1.7 JSON and once as SPDX 2.3 JSON, with local paths, file entries and onot itself
-removed. They carry what generated SBOMs carry and hand-written examples do not: licenses
+CycloneDX 1.7 JSON and once as SPDX 2.3 JSON, with local paths, file entries, author and
+supplier contacts, and onot itself removed. They carry what generated SBOMs carry and hand-written examples do not: licenses
 known only by a free-text name, `NOASSERTION` in place of a license text, and components with
 no license at all.
 """

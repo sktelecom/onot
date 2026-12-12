@@ -108,7 +108,8 @@ class LicenseResolver:
                 if standard is not None and standard.text:
                     warnings.append(
                         f"license text for {license_id} taken from SPDX {standard.license_id}, "
-                        f"matched by its name {name!r}"
+                        f"matched by its name {name!r}; check it against the text the "
+                        "component ships"
                     )
                     text = standard.text
                 else:

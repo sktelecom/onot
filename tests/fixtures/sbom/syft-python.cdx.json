@@ -27,7 +27,6 @@
   {
    "bom-ref": "pkg:pypi/annotated-doc@0.0.7?package-id=4d93dc5f399554a9",
    "type": "library",
-   "author": "Sebasti\u00e1n Ram\u00edrez <tiangolo@gmail.com>",
    "name": "annotated-doc",
    "version": "0.0.7",
    "licenses": [
@@ -43,7 +42,6 @@
   {
    "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=7923366b996150b5",
    "type": "library",
-   "author": "Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Samuel Colvin <s@muelcolvin.com>, Zac Hatfield-Dodds <zac@zhd.dev>",
    "name": "annotated-types",
    "version": "0.8.0",
    "licenses": [
@@ -59,7 +57,6 @@
   {
    "bom-ref": "pkg:pypi/anyio@4.16.0?package-id=b3722cbd389977ed",
    "type": "library",
-   "author": "Alex Gr\u00f6nholm <alex.gronholm@nextday.fi>",
    "name": "anyio",
    "version": "4.16.0",
    "licenses": [
@@ -75,7 +72,6 @@
   {
    "bom-ref": "pkg:pypi/ast-serialize@0.13.1?package-id=a82c1b30345315a8",
    "type": "library",
-   "author": "Jukka Lehtosalo <jukka.lehtosalo@iki.fi>",
    "name": "ast-serialize",
    "version": "0.13.1",
    "licenses": [
@@ -91,7 +87,6 @@
   {
    "bom-ref": "pkg:pypi/beartype@0.23.1?package-id=47945749f7697822",
    "type": "library",
-   "author": "Cecil Curry <leycec@gmail.com>",
    "name": "beartype",
    "version": "0.23.1",
    "licenses": [
@@ -107,7 +102,6 @@
   {
    "bom-ref": "pkg:pypi/boolean-py@5.0?package-id=df3d24e1dbf76ec8",
    "type": "library",
-   "author": "Sebastian Kraemer <basti.kr@gmail.com>",
    "name": "boolean-py",
    "version": "5.0",
    "licenses": [
@@ -123,7 +117,6 @@
   {
    "bom-ref": "pkg:pypi/brotli@1.2.1?package-id=cea0aedfbcb6b258",
    "type": "library",
-   "author": "The Brotli Authors",
    "name": "brotli",
    "version": "1.2.1",
    "licenses": [
@@ -139,7 +132,6 @@
   {
    "bom-ref": "pkg:pypi/certifi@2026.11.20?package-id=ec4b7a1b377c877c",
    "type": "library",
-   "author": "Kenneth Reitz <me@kennethreitz.com>",
    "name": "certifi",
    "version": "2026.11.20",
    "licenses": [
@@ -155,7 +147,6 @@
   {
    "bom-ref": "pkg:pypi/cffi@2.1.1?package-id=d80ed3c6e82e8c8e",
    "type": "library",
-   "author": "Armin Rigo, Maciej Fijalkowski",
    "name": "cffi",
    "version": "2.1.1",
    "licenses": [
@@ -186,7 +177,6 @@
   {
    "bom-ref": "pkg:pypi/coverage@7.18.0?package-id=df981371b5488d71",
    "type": "library",
-   "author": "Ned Batchelder and many others <ned@nedbatchelder.com>",
    "name": "coverage",
    "version": "7.18.0",
    "licenses": [
@@ -202,7 +192,6 @@
   {
    "bom-ref": "pkg:pypi/cssselect2@0.10.1?package-id=9db63d9216087561",
    "type": "library",
-   "author": "Simon Sapin <simon.sapin@exyr.org>",
    "name": "cssselect2",
    "version": "0.10.1",
    "cpe": "cpe:2.3:a:simon_sapin_\\<simon_sapin_project:python-cssselect2:0.10.1:*:*:*:*:*:*:*",
@@ -211,7 +200,6 @@
   {
    "bom-ref": "pkg:pypi/cyclonedx-python-lib@11.14.0?package-id=8e36aec5f145997c",
    "type": "library",
-   "author": "Paul Horton <phorton@sonatype.com>",
    "name": "cyclonedx-python-lib",
    "version": "11.14.0",
    "licenses": [
@@ -227,7 +215,6 @@
   {
    "bom-ref": "pkg:pypi/defusedxml@0.7.1?package-id=321b338d2782adab",
    "type": "library",
-   "author": "Christian Heimes <christian@python.org>",
    "name": "defusedxml",
    "version": "0.7.1",
    "licenses": [
@@ -243,7 +230,6 @@
   {
    "bom-ref": "pkg:pypi/dnspython@2.9.2?package-id=8d7506193ee82a84",
    "type": "library",
-   "author": "Bob Halley <Bob Halley <halley@dnspython.org>>",
    "name": "dnspython",
    "version": "2.9.2",
    "licenses": [
@@ -259,7 +245,6 @@
   {
    "bom-ref": "pkg:pypi/email-validator@2.4.0?package-id=b350c79591f62682",
    "type": "library",
-   "author": "Joshua Tauberer <jt@occams.info>",
    "name": "email-validator",
    "version": "2.4.0",
    "licenses": [
@@ -275,7 +260,6 @@
   {
    "bom-ref": "pkg:pypi/et-xmlfile@2.0.0?package-id=66dbd64f341576d1",
    "type": "library",
-   "author": "See AUTHORS.txt <charlie.clark@clark-consulting.eu>",
    "name": "et-xmlfile",
    "version": "2.0.0",
    "licenses": [
@@ -291,7 +275,6 @@
   {
    "bom-ref": "pkg:pypi/fastapi@0.168.0?package-id=ca39b01cf9863367",
    "type": "library",
-   "author": "Sebasti\u00e1n Ram\u00edrez <tiangolo@gmail.com>",
    "name": "fastapi",
    "version": "0.168.0",
    "licenses": [
@@ -307,7 +290,6 @@
   {
    "bom-ref": "pkg:pypi/fonttools@4.69.1?package-id=edf115dd669e9126",
    "type": "library",
-   "author": "Just van Rossum <just@letterror.com>",
    "name": "fonttools",
    "version": "4.69.1",
    "licenses": [
@@ -323,7 +305,6 @@
   {
    "bom-ref": "pkg:pypi/h11@0.16.0?package-id=b5f13e5daad2b8e3",
    "type": "library",
-   "author": "Nathaniel J. Smith <njs@pobox.com>",
    "name": "h11",
    "version": "0.16.0",
    "licenses": [
@@ -339,7 +320,6 @@
   {
    "bom-ref": "pkg:pypi/httpcore@1.0.9?package-id=31956cf74a346c52",
    "type": "library",
-   "author": "Tom Christie <tom@tomchristie.com>",
    "name": "httpcore",
    "version": "1.0.9",
    "licenses": [
@@ -355,7 +335,6 @@
   {
    "bom-ref": "pkg:pypi/httptools@0.9.0?package-id=51861f283202dcb4",
    "type": "library",
-   "author": "Yury Selivanov <yury@magic.io>",
    "name": "httptools",
    "version": "0.9.0",
    "licenses": [
@@ -371,7 +350,6 @@
   {
    "bom-ref": "pkg:pypi/httpx@0.29.0?package-id=340c42314060e187",
    "type": "library",
-   "author": "Tom Christie <tom@tomchristie.com>",
    "name": "httpx",
    "version": "0.29.0",
    "licenses": [
@@ -387,7 +365,6 @@
   {
    "bom-ref": "pkg:pypi/idna@3.22?package-id=229782834e4dc3a5",
    "type": "library",
-   "author": "Kim Davies <kim+pypi@gumleaf.org>",
    "name": "idna",
    "version": "3.22",
    "licenses": [
@@ -403,7 +380,6 @@
   {
    "bom-ref": "pkg:pypi/iniconfig@2.3.1?package-id=15ec0bf1d62be10c",
    "type": "library",
-   "author": "Ronny Pfannschmidt <opensource@ronnypfannschmidt.de>, Holger Krekel <holger.krekel@gmail.com>",
    "name": "iniconfig",
    "version": "2.3.1",
    "licenses": [
@@ -427,7 +403,6 @@
   {
    "bom-ref": "pkg:pypi/librt@0.17.0?package-id=beed07b493cfd106",
    "type": "library",
-   "author": "Jukka Lehtosalo <jukka.lehtosalo@iki.fi>, Ivan Levkivskyi <levkivskyi@gmail.com>",
    "name": "librt",
    "version": "0.17.0",
    "licenses": [
@@ -443,7 +418,6 @@
   {
    "bom-ref": "pkg:pypi/license-expression@30.4.4?package-id=f3eb7faf37b843e1",
    "type": "library",
-   "author": "nexB. Inc. and others <info@aboutcode.org>",
    "name": "license-expression",
    "version": "30.4.4",
    "licenses": [
@@ -459,7 +433,6 @@
   {
    "bom-ref": "pkg:pypi/markdown-it-py@4.3.0?package-id=b0ebbaeb2a1d9439",
    "type": "library",
-   "author": "Chris Sewell <chrisj_sewell@hotmail.com>",
    "name": "markdown-it-py",
    "version": "4.3.0",
    "cpe": "cpe:2.3:a:chris_sewell_\\<chrisj_sewell_project:python-markdown-it-py:4.3.0:*:*:*:*:*:*:*",
@@ -483,7 +456,6 @@
   {
    "bom-ref": "pkg:pypi/mdurl@0.1.2?package-id=41605fd58bef4c45",
    "type": "library",
-   "author": "Taneli Hukkinen <hukkin@users.noreply.github.com>",
    "name": "mdurl",
    "version": "0.1.2",
    "licenses": [
@@ -499,7 +471,6 @@
   {
    "bom-ref": "pkg:pypi/mypy@2.4.1?package-id=a2ed5093b920612b",
    "type": "library",
-   "author": "Jukka Lehtosalo <jukka.lehtosalo@iki.fi>",
    "name": "mypy",
    "version": "2.4.1",
    "licenses": [
@@ -515,7 +486,6 @@
   {
    "bom-ref": "pkg:pypi/mypy-extensions@1.2.0?package-id=e903b97d0f0e562f",
    "type": "library",
-   "author": "The mypy developers <jukka.lehtosalo@iki.fi>",
    "name": "mypy-extensions",
    "version": "1.2.0",
    "licenses": [
@@ -531,7 +501,6 @@
   {
    "bom-ref": "pkg:pypi/openpyxl@3.1.5?package-id=0ef25b1cc67e99e6",
    "type": "library",
-   "author": "See AUTHORS <charlie.clark@clark-consulting.eu>",
    "name": "openpyxl",
    "version": "3.1.5",
    "licenses": [
@@ -547,7 +516,6 @@
   {
    "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1?package-id=e04d5c00ec8dd1df",
    "type": "library",
-   "author": "OpenTelemetry Authors <cncf-opentelemetry-contributors@lists.cncf.io>",
    "name": "opentelemetry-api",
    "version": "1.46.1",
    "licenses": [
@@ -563,7 +531,6 @@
   {
    "bom-ref": "pkg:pypi/packageurl-python@0.17.6?package-id=87105a9304e4797e",
    "type": "library",
-   "author": "the purl authors",
    "name": "packageurl-python",
    "version": "0.17.6",
    "licenses": [
@@ -579,7 +546,6 @@
   {
    "bom-ref": "pkg:pypi/packaging@26.4?package-id=f7f62d735c4c46cc",
    "type": "library",
-   "author": "Donald Stufft <donald@stufft.io>",
    "name": "packaging",
    "version": "26.4",
    "licenses": [
@@ -593,7 +559,6 @@
   {
    "bom-ref": "pkg:pypi/pathspec@1.1.1?package-id=04d3d2225085a196",
    "type": "library",
-   "author": "\"Caleb P. Burns\" <cpburnz@gmail.com>",
    "name": "pathspec",
    "version": "1.1.1",
    "cpe": "cpe:2.3:a:\\\"caleb_p__burns\\\"_\\<cpburnz_project:python-pathspec:1.1.1:*:*:*:*:*:*:*",
@@ -602,7 +567,6 @@
   {
    "bom-ref": "pkg:pypi/pillow@13.0.0?package-id=41a796e694d08db0",
    "type": "library",
-   "author": "Jeffrey 'Alex' Clark <aclark@aclark.net>",
    "name": "pillow",
    "version": "13.0.0",
    "licenses": [
@@ -618,7 +582,6 @@
   {
    "bom-ref": "pkg:pypi/pip@26.2.2?package-id=27763e6811e11dca",
    "type": "library",
-   "author": "The pip developers <distutils-sig@python.org>",
    "name": "pip",
    "version": "26.2.2",
    "licenses": [
@@ -649,7 +612,6 @@
   {
    "bom-ref": "pkg:pypi/pluggy@1.7.0?package-id=fd46ec0bf913fe64",
    "type": "library",
-   "author": "Holger Krekel",
    "name": "pluggy",
    "version": "1.7.0",
    "licenses": [
@@ -665,7 +627,6 @@
   {
    "bom-ref": "pkg:pypi/ply@3.11?package-id=e6c468a101ec2039",
    "type": "library",
-   "author": "David Beazley <dave@dabeaz.com>",
    "name": "ply",
    "version": "3.11",
    "licenses": [
@@ -681,7 +642,6 @@
   {
    "bom-ref": "pkg:pypi/py-serializable@2.2.0?package-id=8f29ddd5c4edacf1",
    "type": "library",
-   "author": "Paul Horton <paul.horton@owasp.org>",
    "name": "py-serializable",
    "version": "2.2.0",
    "licenses": [
@@ -697,7 +657,6 @@
   {
    "bom-ref": "pkg:pypi/pycparser@3.12?package-id=144d42dec7f4bb39",
    "type": "library",
-   "author": "Eli Bendersky <eliben@gmail.com>",
    "name": "pycparser",
    "version": "3.12",
    "licenses": [
@@ -713,7 +672,6 @@
   {
    "bom-ref": "pkg:pypi/pydantic@2.14.4?package-id=88d4b2a9caa71933",
    "type": "library",
-   "author": "Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>, Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Terrence Dorsey <terry@pydantic.dev>, David Montague <david@pydantic.dev>, Serge Matveenko <lig@countzero.co>, Marcelo Trylesinski <marcelotryle@gmail.com>, Sydney Runkle <sydneymarierunkle@gmail.com>, David Hewitt <mail@davidhewitt.dev>, Alex Hall <alex.mojaki@gmail.com>, Victorien Plot <contact@vctrn.dev>",
    "name": "pydantic",
    "version": "2.14.4",
    "licenses": [
@@ -729,7 +687,6 @@
   {
    "bom-ref": "pkg:pypi/pydantic-core@2.50.5?package-id=022649e4d9cda3e7",
    "type": "library",
-   "author": "Samuel Colvin <s@muelcolvin.com>, Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, David Montague <david@pydantic.dev>, David Hewitt <mail@davidhewitt.dev>, Sydney Runkle <sydneymarierunkle@gmail.com>, Victorien Plot <contact@vctrn.dev>",
    "name": "pydantic-core",
    "version": "2.50.5",
    "licenses": [
@@ -745,7 +702,6 @@
   {
    "bom-ref": "pkg:pypi/pydantic-settings@2.16.4?package-id=1a4e7a4b126a6ef2",
    "type": "library",
-   "author": "Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>",
    "name": "pydantic-settings",
    "version": "2.16.4",
    "licenses": [
@@ -761,7 +717,6 @@
   {
    "bom-ref": "pkg:pypi/pydyf@0.13.0?package-id=3b83a2b24e38e265",
    "type": "library",
-   "author": "CourtBouillon <contact@courtbouillon.org>",
    "name": "pydyf",
    "version": "0.13.0",
    "cpe": "cpe:2.3:a:courtbouillon_\\<contact_project:python-pydyf:0.13.0:*:*:*:*:*:*:*",
@@ -770,7 +725,6 @@
   {
    "bom-ref": "pkg:pypi/pygments@2.21.0?package-id=95f0fb5d843b303e",
    "type": "library",
-   "author": "Georg Brandl <georg@python.org>",
    "name": "pygments",
    "version": "2.21.0",
    "licenses": [
@@ -786,7 +740,6 @@
   {
    "bom-ref": "pkg:pypi/pyparsing@3.3.3?package-id=dfaff77bbbb175e1",
    "type": "library",
-   "author": "Paul McGuire <ptmcg.gm+pyparsing@gmail.com>",
    "name": "pyparsing",
    "version": "3.3.3",
    "licenses": [
@@ -802,7 +755,6 @@
   {
    "bom-ref": "pkg:pypi/pyphen@0.19.0?package-id=b4907844ca39cfde",
    "type": "library",
-   "author": "Guillaume Ayoub <contact@courtbouillon.org>",
    "name": "pyphen",
    "version": "0.19.0",
    "licenses": [
@@ -816,7 +768,6 @@
   {
    "bom-ref": "pkg:pypi/pytest@9.2.0?package-id=4bd7e3dab353daaf",
    "type": "library",
-   "author": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
    "name": "pytest",
    "version": "9.2.0",
    "licenses": [
@@ -832,7 +783,6 @@
   {
    "bom-ref": "pkg:pypi/pytest-cov@7.1.0?package-id=67f32864b99d5c7d",
    "type": "library",
-   "author": "Marc Schlaich <marc.schlaich@gmail.com>",
    "name": "pytest-cov",
    "version": "7.1.0",
    "licenses": [
@@ -848,7 +798,6 @@
   {
    "bom-ref": "pkg:pypi/python-dotenv@1.2.4?package-id=5d176a6bc2942722",
    "type": "library",
-   "author": "Saurabh Kumar <me+github@saurabh-kumar.com>",
    "name": "python-dotenv",
    "version": "1.2.4",
    "licenses": [
@@ -864,7 +813,6 @@
   {
    "bom-ref": "pkg:pypi/python-multipart@0.0.34?package-id=dacf6f42b7a62a69",
    "type": "library",
-   "author": "Andrew Dunham <andrew@du.nham.ca>",
    "name": "python-multipart",
    "version": "0.0.34",
    "licenses": [
@@ -880,7 +828,6 @@
   {
    "bom-ref": "pkg:pypi/pyyaml@6.0.4?package-id=b837cef434a99917",
    "type": "library",
-   "author": "Kirill Simonov <xi@resolvent.net>",
    "name": "pyyaml",
    "version": "6.0.4",
    "licenses": [
@@ -896,7 +843,6 @@
   {
    "bom-ref": "pkg:pypi/rdflib@7.6.0?package-id=2446daac46f7a3e7",
    "type": "library",
-   "author": "Daniel 'eikeon' Krech <eikeon@eikeon.com>",
    "name": "rdflib",
    "version": "7.6.0",
    "licenses": [
@@ -912,7 +858,6 @@
   {
    "bom-ref": "pkg:pypi/respx@0.23.1?package-id=b60f38a34938ba24",
    "type": "library",
-   "author": "Jonas Lundberg <jonas@5monkeys.se>",
    "name": "respx",
    "version": "0.23.1",
    "licenses": [
@@ -928,7 +873,6 @@
   {
    "bom-ref": "pkg:pypi/rich@15.0.0?package-id=78f66cac15836bef",
    "type": "library",
-   "author": "Will McGugan <willmcgugan@gmail.com>",
    "name": "rich",
    "version": "15.0.0",
    "licenses": [
@@ -944,7 +888,6 @@
   {
    "bom-ref": "pkg:pypi/ruff@0.17.7?package-id=e7af0a58f16de73f",
    "type": "library",
-   "author": "Astral Software Inc., OpenAI <hey@astral.sh>",
    "name": "ruff",
    "version": "0.17.7",
    "licenses": [
@@ -960,7 +903,6 @@
   {
    "bom-ref": "pkg:pypi/semantic-version@2.10.0?package-id=2f20b367f326ab9c",
    "type": "library",
-   "author": "Rapha\u00ebl Barrois <raphael.barrois+semver@polytechnique.org>",
    "name": "semantic-version",
    "version": "2.10.0",
    "licenses": [
@@ -976,7 +918,6 @@
   {
    "bom-ref": "pkg:pypi/shellingham@1.5.4?package-id=b1277e1f29ca18fb",
    "type": "library",
-   "author": "Tzu-ping Chung <uranusjr@gmail.com>",
    "name": "shellingham",
    "version": "1.5.4",
    "licenses": [
@@ -992,7 +933,6 @@
   {
    "bom-ref": "pkg:pypi/sortedcontainers@2.4.0?package-id=79408d85c87eb9ff",
    "type": "library",
-   "author": "Grant Jenks <contact@grantjenks.com>",
    "name": "sortedcontainers",
    "version": "2.4.0",
    "licenses": [
@@ -1008,7 +948,6 @@
   {
    "bom-ref": "pkg:pypi/spdx-tools@0.8.5?package-id=6675e0582d5032c1",
    "type": "library",
-   "author": "\"Ahmed H. Ismail\" <ahm3d.hisham@gmail.com>",
    "name": "spdx-tools",
    "version": "0.8.5",
    "licenses": [
@@ -1024,7 +963,6 @@
   {
    "bom-ref": "pkg:pypi/starlette@1.10.0?package-id=895650b2e03e5f11",
    "type": "library",
-   "author": "Tom Christie <tom@tomchristie.com>",
    "name": "starlette",
    "version": "1.10.0",
    "licenses": [
@@ -1040,7 +978,6 @@
   {
    "bom-ref": "pkg:pypi/tinycss2@1.5.1?package-id=99c2607a633babfb",
    "type": "library",
-   "author": "Simon Sapin <simon.sapin@exyr.org>",
    "name": "tinycss2",
    "version": "1.5.1",
    "cpe": "cpe:2.3:a:simon_sapin_\\<simon_sapin_project:python-tinycss2:1.5.1:*:*:*:*:*:*:*",
@@ -1049,7 +986,6 @@
   {
    "bom-ref": "pkg:pypi/tinyhtml5@2.1.0?package-id=ea3dd941998ac953",
    "type": "library",
-   "author": "James Graham <james@hoppipolla.co.uk>",
    "name": "tinyhtml5",
    "version": "2.1.0",
    "cpe": "cpe:2.3:a:james_graham_\\<james_project:python-tinyhtml5:2.1.0:*:*:*:*:*:*:*",
@@ -1058,7 +994,6 @@
   {
    "bom-ref": "pkg:pypi/typer@0.29.3?package-id=c56d0871aca267c7",
    "type": "library",
-   "author": "Sebasti\u00e1n Ram\u00edrez <tiangolo@gmail.com>",
    "name": "typer",
    "version": "0.29.3",
    "licenses": [
@@ -1074,7 +1009,6 @@
   {
    "bom-ref": "pkg:pypi/typing-extensions@4.16.0?package-id=c55270f6f6156a83",
    "type": "library",
-   "author": "\"Guido van Rossum, Jukka Lehtosalo, \u0141ukasz Langa, Michael Lee\" <levkivskyi@gmail.com>",
    "name": "typing-extensions",
    "version": "4.16.0",
    "licenses": [
@@ -1090,7 +1024,6 @@
   {
    "bom-ref": "pkg:pypi/typing-inspection@0.4.5?package-id=9f1255e3665bec60",
    "type": "library",
-   "author": "Victorien Plot <contact@vctrn.dev>",
    "name": "typing-inspection",
    "version": "0.4.5",
    "licenses": [
@@ -1106,7 +1039,6 @@
   {
    "bom-ref": "pkg:pypi/uritools@7.0.3?package-id=4919ccdd5e335677",
    "type": "library",
-   "author": "Thomas Kemmer <tkemmer@computer.org>",
    "name": "uritools",
    "version": "7.0.3",
    "licenses": [
@@ -1122,7 +1054,6 @@
   {
    "bom-ref": "pkg:pypi/uvicorn@0.56.0?package-id=4c818aa6f338fa5a",
    "type": "library",
-   "author": "Tom Christie <tom@tomchristie.com>",
    "name": "uvicorn",
    "version": "0.56.0",
    "licenses": [
@@ -1138,7 +1069,6 @@
   {
    "bom-ref": "pkg:pypi/uvloop@0.24.0?package-id=5d5721d3ad016e76",
    "type": "library",
-   "author": "Yury Selivanov <yury@magic.io>",
    "name": "uvloop",
    "version": "0.24.0",
    "licenses": [
@@ -1154,7 +1084,6 @@
   {
    "bom-ref": "pkg:pypi/watchfiles@1.3.0?package-id=c065362ca81b1063",
    "type": "library",
-   "author": "Samuel Colvin <s@muelcolvin.com>",
    "name": "watchfiles",
    "version": "1.3.0",
    "licenses": [
@@ -1170,7 +1099,6 @@
   {
    "bom-ref": "pkg:pypi/weasyprint@70.0?package-id=7fbf4c35471cbadc",
    "type": "library",
-   "author": "Simon Sapin <simon.sapin@exyr.org>",
    "name": "weasyprint",
    "version": "70.0",
    "cpe": "cpe:2.3:a:simon_sapin_\\<simon_sapin_project:python-weasyprint:70.0:*:*:*:*:*:*:*",
@@ -1179,7 +1107,6 @@
   {
    "bom-ref": "pkg:pypi/webencodings@0.6.1?package-id=f16880c1e2cec63f",
    "type": "library",
-   "author": "Simon Sapin <simon.sapin@exyr.org>",
    "name": "webencodings",
    "version": "0.6.1",
    "cpe": "cpe:2.3:a:simon_sapin_\\<simon_sapin_project:python-webencodings:0.6.1:*:*:*:*:*:*:*",
@@ -1188,7 +1115,6 @@
   {
    "bom-ref": "pkg:pypi/websockets@17.4?package-id=1e2cb73798f996f6",
    "type": "library",
-   "author": "Aymeric Augustin <aymeric.augustin@m4x.org>",
    "name": "websockets",
    "version": "17.4",
    "licenses": [
@@ -1204,7 +1130,6 @@
   {
    "bom-ref": "pkg:pypi/xmltodict@1.1.1?package-id=3715737fd0460d55",
    "type": "library",
-   "author": "Martin Blech",
    "name": "xmltodict",
    "version": "1.1.1",
    "licenses": [
@@ -1220,7 +1145,6 @@
   {
    "bom-ref": "pkg:pypi/zopfli@0.4.3?package-id=482c54072b07e34a",
    "type": "library",
-   "author": "Adam DePrince <deprince@googlealumni.com>",
    "name": "zopfli",
    "version": "0.4.3",
    "licenses": [
