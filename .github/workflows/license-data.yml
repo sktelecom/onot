@@ -3,7 +3,8 @@ name: license-data
 # Fails when SPDX has published a license list newer than the one bundled in
 # src/onot/license/data/licenses.json. The fix is a pull request that runs
 # `python scripts/update_license_data.py` and commits the result. The check itself
-# only reads the GitHub API, so it needs no write access and installs nothing.
+# only reads the GitHub API, so it needs no write access and installs nothing. Exit
+# code 1 means a newer list is out; 2 means the API could not be reached.
 on:
   schedule:
     - cron: "0 4 * * 1" # Every Monday 04:00 UTC
@@ -21,3 +22,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/update_license_data.py --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

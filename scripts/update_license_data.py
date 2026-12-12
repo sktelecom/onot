@@ -10,13 +10,14 @@ always produces the same bundle and the refresh needs a single download.
 Usage:
   python scripts/update_license_data.py              # latest release
   python scripts/update_license_data.py v3.29.0      # a specific tag
-  python scripts/update_license_data.py --check      # exit 1 if a newer release exists
+  python scripts/update_license_data.py --check      # exit 1 if newer, 2 if unreachable
 """
 
 from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tarfile
 import urllib.request
@@ -29,7 +30,12 @@ OUT = Path(__file__).resolve().parents[1] / "src" / "onot" / "license" / "data" 
 def latest_tag() -> str:
     # Standard library only, so the scheduled check runs without installing anything.
     url = f"https://api.github.com/repos/{REPO}/releases/latest"
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    headers = {"Accept": "application/vnd.github+json"}
+    # Unauthenticated calls share a 60-per-hour limit per runner IP; a token avoids it.
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as resp:
         return str(json.load(resp)["tag_name"])
 
@@ -93,15 +99,28 @@ def build_bundle(files: dict[str, dict]) -> dict:
     }
 
 
+def _version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split(".") if part.isdigit())
+
+
+def check() -> int:
+    """0 when current, 1 when a newer list is out, 2 when the check itself could not run."""
+    try:
+        latest = latest_tag().lstrip("v")
+    except OSError as exc:  # urllib's URLError and HTTPError are OSErrors
+        print(f"could not read the latest SPDX license list release: {exc}", file=sys.stderr)
+        return 2
+    current = bundled_version()
+    if _version_key(latest) > _version_key(current):
+        print(f"bundled SPDX license list {current} is behind the latest release {latest}")
+        return 1
+    print(f"bundled SPDX license list {current} is current (latest release {latest})")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "--check":
-        latest = latest_tag().lstrip("v")
-        current = bundled_version()
-        if latest != current:
-            print(f"bundled SPDX license list {current} is behind the latest release {latest}")
-            return 1
-        print(f"bundled SPDX license list {current} is the latest release")
-        return 0
+        return check()
 
     tag = argv[0] if argv else latest_tag()
     data = build_bundle(load_archive(tag))
