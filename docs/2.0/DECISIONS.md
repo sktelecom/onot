@@ -110,3 +110,9 @@ and the git history for implementation details and verification records.
 - **Decision (legacy)**: Remove 1.x remnants completely. Targets are `legacy/onot/`, `legacy/test/`, the root `setup.py`, `requirements.txt`, the 1.x output `output/`, the Excel samples `sample/` and `docs/how_to_prepare.md`, and the legacy mentions in the README.
 - **Rationale**: History is traceable via git history, and removing the shadowing risk with src-layout and the repo confusion outweighs the benefit of preservation.
 - **Impact**: Plan §8.4, final acceptance criteria.
+
+## D-018 — Desktop signing without a paid certificate
+
+- **Decision**: macOS builds are signed ad-hoc (`mac.identity: "-"`, `hardenedRuntime: false`) and verified with `codesign --verify --deep --strict` in an electron-builder `afterSign` hook and again in CI. Windows builds stay unsigned. No Apple Developer ID, notarization or Windows certificate is used.
+- **Rationale**: A Developer ID costs an annual fee the project does not have. With `identity: null` the bundle kept the signature Electron ships with, which no longer matched the modified bundle and failed verification (#148). An ad-hoc signature is valid and sealed, so the app passes `codesign --verify` and Gatekeeper offers **Open Anyway** instead of reporting a damaged app. It does not pass `spctl --assess`, which needs a Developer ID.
+- **Impact**: README and the user guide describe the **Open Anyway** step. If a certificate becomes available, set `mac.identity`, re-enable the hardened runtime with entitlements, and add `mac.notarize`. For Windows, a free code-signing service for open source projects (such as SignPath Foundation) is the candidate.

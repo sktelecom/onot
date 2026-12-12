@@ -103,13 +103,17 @@ jobs:
         shell: bash
         run: bash electron/build-sidecar.sh
       - run: pnpm -C electron install
-      # Initially unsigned (D-016). Add signing/notarization secrets for official releases.
+      # macOS is signed ad-hoc and Windows is unsigned (D-018).
       # cwd is electron/, so the config path is relative to that directory.
       # This job is for build verification only — pin it with --publish never so that
       # the publish setting in electron-builder.yml does not attempt to publish on CI
       # (push) and require GH_TOKEN. Actual publishing is handled only by release.yml
       # (--publish always), which has GH_TOKEN.
       - run: pnpm -C electron exec electron-builder --config electron-builder.yml --publish never
+        env:
+          # electron-builder skips signing on pull requests to keep secrets away from forks.
+          # The ad-hoc signature uses no secret, and the build must sign to be verified.
+          CSC_FOR_PULL_REQUEST: "true"
       - name: Verify exactly one installer was produced
         # electron-builder writes the local file with spaces ("onot Setup x.y.z.exe") and only
         # sanitizes to the documented "onot-Setup-x.y.z.exe" when publishing to GitHub Releases,
@@ -125,6 +129,16 @@ jobs:
             echo "macOS disk images:"; ls -1 *.dmg || true
             ls -1 *.dmg >/dev/null 2>&1 || { echo "expected a .dmg"; exit 1; }
           fi
+      - name: Verify the macOS app signature
+        # The afterSign hook already checks this; checking the bundle that went into the disk
+        # image as well keeps the guarantee if the hook is ever skipped or removed (#148).
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          for app in electron/dist-electron/mac*/onot.app; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+            codesign -dv "$app" 2>&1 | grep -E '^(Identifier|Signature|Sealed Resources)'
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: onot-${{ matrix.os }}

@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- The macOS app passes `codesign --verify`. It used to ship with the signature Electron
+  comes with, which no longer matched the bundle, so macOS could call the app damaged
+  (#148). It is now signed ad-hoc, and the build fails if the signature does not verify.
+  There is still no Apple Developer ID, so the first launch needs **Open Anyway** in
+  System Settings, which the README and user guide now describe.
+
 ### Security
 
 - Frontend, desktop and workflow dependencies are brought up to date, clearing every High
