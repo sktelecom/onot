@@ -134,7 +134,8 @@ license-list-data). Design and decision records live in `docs/2.0/`
 ## Contributing
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up
-your environment, run the checks, and open a pull request. Please also read our
+your environment, run the checks, and open a pull request, and
+[ROADMAP.md](ROADMAP.md) for what is planned next. Please also read our
 [Code of Conduct](CODE_OF_CONDUCT.md). To report a security vulnerability, follow
 [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
