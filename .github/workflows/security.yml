@@ -12,6 +12,7 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+  workflow_dispatch: # re-run on a fork branch without opening a pull request
   schedule:
     - cron: "0 2 * * 1" # Every Monday 02:00 UTC — CodeQL scheduled full scan
 

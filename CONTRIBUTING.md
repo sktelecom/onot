@@ -53,21 +53,6 @@ CI runs the same checks on Linux, macOS, and Windows across Python 3.11–3.13, 
 SAST (CodeQL, Semgrep), SCA (SBOM + grype), and secret scanning. All checks must
 pass before a PR can be merged.
 
-### While Actions is unavailable here
-
-GitHub Actions currently cannot start on this repository. Every workflow fails
-within seconds without running a single step, so a red check on your PR is not a
-verdict on your change. The branch protection rules that required those checks have
-been lifted for now and will be restored once Actions works again.
-
-Maintainers verify changes on a fork in the meantime — `haksungjang/onot`, which runs
-the same `ci` and `security` workflows on its own runners. Nothing in them depends on
-organization secrets, so the results carry over. If you are working on a fork of your
-own, enable Actions there and the checks will run on your branches.
-
-Please still run the checks above locally before opening a PR; that is what the
-review leans on right now.
-
 ## Pull request guidelines
 
 - **Branch** off `main` (e.g. `feat/...`, `fix/...`, `chore/...`, `docs/...`).
@@ -107,38 +92,9 @@ PyPI publishing uses **token-less Trusted Publishing (OIDC)**. One-time setup on
 PyPI: add a trusted publisher for this project with owner `sktelecom`, repository
 `onot`, workflow `release.yml`, and environment `pypi`.
 
-### Releasing while Actions is unavailable here
+### Security fixes
 
-A tag pushed to this repository currently builds nothing, so the release runs on the
-`haksungjang/onot` fork instead and uploads the assets back here. `release.yml`
-accepts a `workflow_call` for exactly this: `owner`/`repo` retarget the GitHub
-Release, `version` names the tag, `publish` gates the upload, and `PUBLISH_TOKEN`
-carries write access to this repository. The fork holds only a thin caller
-(`publish-upstream-release.yml` on its `ci/publish-dry-run` branch) that calls this
-workflow at `@main`, so there is no second copy of the build to drift.
-
-1. Bump the versions and add the `CHANGELOG.md` entry as above, and merge to `main`.
-2. Run the caller from the fork, naming the tag:
-
-   ```bash
-   gh workflow run publish-upstream-release.yml --repo haksungjang/onot \
-     --ref ci/publish-dry-run -f version=v1.2.0 -f publish=true
-   ```
-
-Nothing on the fork needs syncing first. The build takes its source from this
-repository, not from the branch the caller sits on, and refuses to run when the tag
-disagrees with the version in the checked-out `pyproject.toml`.
-
-Both of those guards exist because v1.1.3 shipped without the security fix it was
-named for. A called workflow inherits the caller's `github` context, so the default
-checkout followed the caller's branch, which predated the fix; the version matched
-only because it came from the dispatch input. Nothing compared the two until after
-the artifacts were public.
-
-Do not push a `v*` tag here while this lasts. It only leaves a failed run. The tag is
-created by the release itself.
-
-**A security fix does not take this path until its advisory is published.** Releasing
+**A security fix is not released until its advisory is published.** Releasing
 puts the patch on PyPI and in the release assets, where anyone can read it. Develop
 the fix in the temporary private fork GitHub creates alongside the draft advisory and
 merge that fork's PR when the fix is ready. That merge lands the patch on `main`
@@ -150,14 +106,16 @@ the publication, and GitHub's flow offers no way around it. Publish as soon as t
 merge lands and keep that window short. The full procedure, with the commands, is in
 [docs/SECURITY_ADVISORY_PROCESS.md](docs/SECURITY_ADVISORY_PROCESS.md).
 
-Pushing to the fork's `ci/publish-dry-run` branch rehearses the same build without
-uploading anything, which is the way to check a change to the release path.
+### If Actions is unavailable here
 
-One thing does not carry over: Trusted Publishing identifies a workflow by its entry
-point, so an upload starting on the fork never matches the publisher registered here.
-That path authenticates with a PyPI API token and gives up the PEP 740 provenance
-that only a Trusted Publishing upload carries. Once Actions works here again, a tag
-pushed to this repository publishes token-lessly with provenance, as described above.
+From August to October 2026 Actions could not start on this repository, and releases
+were built on the `haksungjang/onot` fork instead. `release.yml` still accepts a
+`workflow_call` for that case: `owner`/`repo` retarget the GitHub Release, `version`
+names the tag, `publish` gates the upload, and `PUBLISH_TOKEN` carries write access to
+this repository. The build checks out this repository's `main` by default and refuses
+to run when the tag disagrees with the version in `pyproject.toml`. An upload that
+starts on a fork authenticates to PyPI with an API token and carries no PEP 740
+provenance.
 
 ## License
 

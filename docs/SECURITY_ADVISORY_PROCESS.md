@@ -6,8 +6,8 @@ side of that process.
 
 The order below is not a preference. GitHub's advisory tooling enforces most of it,
 and the two places where people get it wrong have opposite costs: publishing too late
-blocks nothing but leaves the fix sitting in the open, while syncing the public fork
-too early hands the patch to anyone watching it.
+blocks nothing but leaves the fix sitting in the open, while releasing too early
+hands the patch to anyone watching the release assets or PyPI.
 
 Every command here was used on GHSA-qcgh-vq3j-cm8w, the first advisory this project
 handled end to end.
@@ -51,10 +51,8 @@ gh api --method POST repos/sktelecom/onot-<ghsa-id>/pulls \
   -f base=main -f head=fix/<slug> -f title='fix: ...'
 ```
 
-CI does not run on this fork. It belongs to the organization and is covered by the
-same Actions outage described in [CONTRIBUTING.md](../CONTRIBUTING.md), and the public
-fork used for normal verification is no help here because pushing the patch there
-would disclose it. Verify locally instead: the checks under **Running checks**, plus a
+Do not rely on CI in this fork, and do not verify on a public fork either: pushing the
+patch there would disclose it. Verify locally instead: the checks under **Running checks**, plus a
 reproduction of the reported behavior before and after the patch.
 
 Keep the PR to the fix and its tests. Version bumps and the `CHANGELOG.md` entry go
@@ -85,7 +83,5 @@ From here the ordinary release process applies. Bump the versions, add the
 `CHANGELOG.md` entry, and follow **Releasing (maintainers)** in
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-While Actions is unavailable on this repository the release runs from the public fork,
-and syncing that fork is what publishes the patch to a wide audience. Do not sync it
-before step 4 is complete. After publication the fix is disclosed anyway, so the
-normal path is safe again.
+Do not release before step 4 is complete. After publication the fix is disclosed
+anyway, so the normal path is safe again.
