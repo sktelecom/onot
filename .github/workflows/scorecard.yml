@@ -1,7 +1,9 @@
 name: scorecard
 
 # OpenSSF Scorecard — measures supply-chain security best-practice scores and exposes
-# them via code scanning (Security tab) and a public badge (api.securityscorecards.dev).
+# them via code scanning (Security tab) and a public badge (api.scorecard.dev).
+# Results are published only from this repository: a fork that enables Actions still
+# gets the SARIF in its own Security tab without claiming the project's public score.
 on:
   branch_protection_rule:
   schedule:
@@ -27,7 +29,7 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          publish_results: ${{ github.repository == 'sktelecom/onot' }}
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
