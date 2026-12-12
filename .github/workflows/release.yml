@@ -279,6 +279,9 @@ jobs:
           path: .
           format: cyclonedx-json
           output-file: onot-${{ inputs.version || github.ref_name }}-sbom.cdx.json
+          # The next step attaches the file. Since v0.24 the action also tries to attach it on
+          # a tag push, through an artifact download that fails, and v1.3.0's job failed there.
+          upload-release-assets: false
       - name: Attach SBOM to the release
         # Avoid injection by taking github.ref_name from the built-in env instead of interpolating it directly into the shell.
         env:
