@@ -174,3 +174,30 @@ def test_loose_names_are_not_guessed(loose):
     res = LicenseResolver().resolve(_doc("LicenseRef-L", refs))
     assert res.document.licenses[0].text == ""
     assert res.warnings == ("missing license text for LicenseRef-L",)
+
+
+def test_shared_license_scales_linearly():
+    # Most components of a real SBOM share a handful of licenses (npm is mostly MIT). The
+    # back-reference list used to be checked for duplicates by a linear scan, which took
+    # about 17 s for 10,000 components on one license; it now takes a fraction of a second.
+    import time
+
+    n = 20_000
+    packages = tuple(
+        Package(name=f"p{i}", version="1", license_concluded=LicenseExpression(raw="MIT"))
+        for i in range(n)
+    )
+    start = time.perf_counter()
+    res = LicenseResolver().resolve(NoticeDocument(name="big", packages=packages))
+    elapsed = time.perf_counter() - start
+    assert len(res.document.licenses[0].used_by) == n
+    assert elapsed < 10, f"resolving {n} packages on one license took {elapsed:.1f}s"
+
+
+def test_used_by_keeps_first_seen_order_without_duplicates():
+    packages = tuple(
+        Package(name=name, version="1", license_concluded=LicenseExpression(raw=expr))
+        for name, expr in [("b", "MIT"), ("a", "MIT AND MIT"), ("b", "MIT")]
+    )
+    res = LicenseResolver().resolve(NoticeDocument(name="d", packages=packages))
+    assert [r.name for r in res.document.licenses[0].used_by] == ["b", "a"]
