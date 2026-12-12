@@ -19,6 +19,7 @@ _KINDS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("components without license information", re.compile(r"^no license information for ")),
     ("licenses without bundled text", re.compile(r"^missing license text for ")),
     ("unparseable license expressions", re.compile(r"^unparseable expression for ")),
+    ("license texts matched by name", re.compile(r"^license text for .+ taken from SPDX ")),
 )
 _OTHER = "other"
 

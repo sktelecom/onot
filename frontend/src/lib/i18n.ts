@@ -77,6 +77,8 @@ export const messages = {
     warnNoText:
       "No license text available offline: the notice names the license but cannot reproduce it. Try --online, or add the text yourself.",
     warnUnknown: "Unrecognized license identifier: the notice keeps it as written.",
+    warnTextByName:
+      "The SBOM names this license without its text. The notice uses the standard SPDX text for that exact name; check it matches what the component ships.",
 
     noFile: "No file selected yet.",
     parsing: "Parsing...",

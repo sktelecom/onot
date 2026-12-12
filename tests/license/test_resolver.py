@@ -133,3 +133,44 @@ def test_offline_never_fetches_even_with_fetcher():
     resolver = LicenseResolver(offline=True, fetcher=RemoteLicenseFetcher(backoff=0))
     res = resolver.resolve(_doc("Definitely-Not-A-License-1.0"))
     assert any("unknown license" in w for w in res.warnings)
+
+
+@pytest.mark.parametrize("placeholder", ["NOASSERTION", "NONE", " noassertion ", ""])
+def test_placeholder_ref_text_is_not_printed(placeholder):
+    # syft writes extractedText NOASSERTION for a license it only knows by name; the notice
+    # must not carry the word as if it were the license text.
+    refs = (LicenseRef(identifier="LicenseRef-X", name="Some Name", extracted_text=placeholder),)
+    res = LicenseResolver().resolve(_doc("LicenseRef-X", refs))
+    assert res.document.licenses[0].text == ""
+    assert res.warnings == ("missing license text for LicenseRef-X",)
+
+
+def test_ref_without_text_takes_standard_text_by_exact_spdx_name():
+    refs = (
+        LicenseRef(
+            identifier="LicenseRef-MIT-License", name="MIT License", extracted_text="NOASSERTION"
+        ),
+    )
+    res = LicenseResolver().resolve(_doc("LicenseRef-MIT-License", refs))
+    lic = res.document.licenses[0]
+    assert lic.license_id == "LicenseRef-MIT-License"
+    assert "Permission is hereby granted" in lic.text
+    assert res.warnings == (
+        "license text for LicenseRef-MIT-License taken from SPDX MIT, "
+        "matched by its name 'MIT License'; check it against the text the component ships",
+    )
+
+
+def test_ref_with_its_own_text_is_never_replaced_by_name():
+    refs = (LicenseRef(identifier="LicenseRef-M", name="MIT License", extracted_text="OWN TEXT"),)
+    res = LicenseResolver().resolve(_doc("LicenseRef-M", refs))
+    assert res.document.licenses[0].text == "OWN TEXT"
+    assert res.warnings == ()
+
+
+@pytest.mark.parametrize("loose", ["Apache 2.0", "BSD", "PSFL", "MIT"])
+def test_loose_names_are_not_guessed(loose):
+    refs = (LicenseRef(identifier="LicenseRef-L", name=loose, extracted_text=""),)
+    res = LicenseResolver().resolve(_doc("LicenseRef-L", refs))
+    assert res.document.licenses[0].text == ""
+    assert res.warnings == ("missing license text for LicenseRef-L",)

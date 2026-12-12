@@ -47,3 +47,25 @@ def test_from_dict():
     assert entry.name == "X License"
     assert entry.reference_url == "u"
     assert not entry.is_deprecated
+
+
+def test_find_by_name_is_exact_apart_from_case_and_spacing():
+    cat = SpdxLicenseCatalog.bundled()
+    assert cat.find_by_name("MIT License").license_id == "MIT"
+    assert cat.find_by_name("  apache   LICENSE 2.0 ").license_id == "Apache-2.0"
+    assert cat.find_by_name("Apache 2.0") is None
+    assert cat.find_by_name("") is None
+
+
+def test_find_by_name_skips_deprecated_and_ambiguous_names():
+    cat = SpdxLicenseCatalog(
+        {
+            "licenses": {
+                "Old-1.0": {"name": "Old License", "deprecated": True, "text": "x"},
+                "A-1": {"name": "Shared Name", "text": "a"},
+                "B-1": {"name": "Shared Name", "text": "b"},
+            }
+        }
+    )
+    assert cat.find_by_name("Old License") is None
+    assert cat.find_by_name("Shared Name") is None
