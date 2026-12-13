@@ -44,6 +44,19 @@ choose **More info** then **Run anyway**. On macOS, open the app once, close the
 then go to **System Settings > Privacy & Security** and choose **Open Anyway** next to the
 message about onot. See the [user guide](docs/USER_GUIDE.md#macos) for details.
 
+Releases after 1.3.0 carry a signed build provenance attestation for their
+installers and SBOM. With the [GitHub CLI](https://cli.github.com/), check that a
+downloaded file was built by this repository's release workflow:
+
+```bash
+gh attestation verify onot-x.y.z-arm64.dmg --repo sktelecom/onot
+```
+
+The same attestation is attached to the release as
+`onot-vX.Y.Z-provenance.sigstore.json`, so the check also works offline with
+`--bundle onot-vX.Y.Z-provenance.sigstore.json`. This shows where the file came from;
+it does not replace a publisher certificate, so the first-launch prompts above stay.
+
 The desktop app is self-contained: it bundles everything it needs, so you do **not**
 need Python or `pip`. The sections below (CLI, API, source build) are for developers
 and automation only.

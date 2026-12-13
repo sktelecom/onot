@@ -11,7 +11,7 @@ where a choice was made, in DECISIONS.md (D-018 onwards).
 |----|------------------|-----------|--------|-----------------|-------------------|----------|
 | R-INF-1 | src-layout package skeleton + pyproject (3.11+) | scaffold | done | (scaffold) | pytest collection | - |
 | R-INF-2 | gate.sh L1 (ruff/format/pytest/cov + frontend + electron) | scaffold~M8 | done | (cumulative) | gate.sh run | monotonic hardening |
-| R-INF-3 | TRACEABILITY/DECISIONS upkeep | scaffold | done | (all milestones) | file updates | D-001~021 |
+| R-INF-3 | TRACEABILITY/DECISIONS upkeep | scaffold | done | (all milestones) | file updates | D-001~022 |
 | R-S1 | license-expression/spdx-tools API verification | M0 | done | (M0 spike) | spikes/s1_license_spdx | PASS (D-004) |
 | R-S2 | SPDX 3.0 support maturity | M0 | deferred | (M0 spike) | (spike removed; see D-005) | 3.0 input split off as follow-up (D-005) |
 | R-S3 | frozen importlib.resources access | M0 | done | (M0 spike) | spikes/s3_frozen | PASS, '/' chaining (D-006) |

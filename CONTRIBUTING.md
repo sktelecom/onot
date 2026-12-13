@@ -95,7 +95,9 @@ Releases are tag-driven. Pushing a `v*` tag triggers `.github/workflows/release.
 2. Tag and push, e.g. `git tag -a vX.Y.Z -m "onot X.Y.Z" && git push origin vX.Y.Z`.
 3. The workflow builds the Windows and Apple silicon macOS installers, publishes a GitHub
    Release with generated notes, and attaches a CycloneDX SBOM
-   (`onot-vX.Y.Z-sbom.cdx.json`). Final tags (no hyphen) are also published to PyPI;
+   (`onot-vX.Y.Z-sbom.cdx.json`). A last job attests the installers and the SBOM with
+   SLSA build provenance and attaches the bundle
+   (`onot-vX.Y.Z-provenance.sigstore.json`). Final tags (no hyphen) are also published to PyPI;
    pre-release tags (e.g. `vX.Y.Z-rc1`) build installers only.
 4. Before announcing, install from the release on a Windows PC and a Mac, following
    [docs/WINDOWS_QA_CHECKLIST.md](docs/WINDOWS_QA_CHECKLIST.md) on Windows.
