@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- Releases carry a signed SLSA build provenance attestation for the installers and the
+  SBOM, also attached as `onot-vX.Y.Z-provenance.sigstore.json`. Check a download with
+  `gh attestation verify <file> --repo sktelecom/onot`.
+
 ## [1.3.0] - 2026-12-13
 
 ### Fixed

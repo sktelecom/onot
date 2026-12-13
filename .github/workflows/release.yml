@@ -299,3 +299,44 @@ jobs:
           echo "$names" | grep -Eq '^onot-Setup-[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?\.exe$' \
             || { echo "missing a published onot-Setup-x.y.z.exe asset"; exit 1; }
           echo "$names" | grep -Eq '\.dmg$' || { echo "missing a published .dmg asset"; exit 1; }
+
+  attest-release:
+    name: Attest release assets
+    needs: [publish-desktop, publish-sbom]
+    # Attestations are stored on the repository running the workflow, so a release
+    # built by a caller elsewhere would be attested there, not here. Attest only
+    # what this repository publishes itself.
+    if: >-
+      (startsWith(github.ref, 'refs/tags/') || inputs.publish)
+      && (inputs.owner == '' || format('{0}/{1}', inputs.owner, inputs.repo) == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Upload the bundle to the release
+      id-token: write # Sigstore signing certificate
+      attestations: write # Store the attestation on this repository
+    steps:
+      - name: Download the published installers and SBOM
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir assets
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir assets \
+            --pattern '*.exe' --pattern '*.dmg' --pattern '*-sbom.cdx.json'
+          ls -l assets
+      # SLSA build provenance, signed through Sigstore with this run's identity, so
+      # `gh attestation verify <file> --repo sktelecom/onot` shows the file came from
+      # this workflow. It costs nothing and needs no certificate (D-022).
+      - name: Attest build provenance
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: assets/*
+      - name: Attach the attestation bundle to the release
+        # The bundle also lets a user verify offline, with --bundle.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" "onot-${RELEASE_TAG}-provenance.sigstore.json"
+          gh release upload "$RELEASE_TAG" "onot-${RELEASE_TAG}-provenance.sigstore.json" \
+            --repo "$GITHUB_REPOSITORY" --clobber
