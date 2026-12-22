@@ -14,7 +14,7 @@
     "dist": "pnpm build:frontend && pnpm build:sidecar && electron-builder"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "electron": "^43.9.2",
     "electron-builder": "^26.18.0"
   }
